@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic — Test 2 (Computer-Delivered Simulation)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Theme Variables for Authentic CDI Accessibility Settings */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-tertiary: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --accent-color: #0284c7;
+      --accent-hover: #0369a1;
+      --input-bg: #ffffff;
+      --highlight-bg: #fef08a;
+      --highlight-text: #0f172a;
+      --card-bg: #ffffff;
+    }
+
+    body.theme-white-on-black {
+      --bg-primary: #090d16;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent-color: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --input-bg: #1e293b;
+      --highlight-bg: #854d0e;
+      --highlight-text: #fef9c3;
+      --card-bg: #111827;
+    }
+
+    body.theme-yellow-on-black {
+      --bg-primary: #000000;
+      --bg-secondary: #0a0a0a;
+      --bg-tertiary: #171717;
+      --text-primary: #fde047;
+      --text-secondary: #fef08a;
+      --text-muted: #eab308;
+      --border-color: #854d0e;
+      --accent-color: #facc15;
+      --accent-hover: #fef08a;
+      --input-bg: #171717;
+      --highlight-bg: #fef08a;
+      --highlight-text: #000000;
+      --card-bg: #0a0a0a;
+    }
+
+    body {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Font size scaling classes */
+    .font-scale-small { font-size: 13.5px; line-height: 1.55; }
+    .font-scale-standard { font-size: 15.5px; line-height: 1.65; }
+    .font-scale-large { font-size: 18px; line-height: 1.75; }
+
+    /* Solid Split-Screen Layout Rules */
+    .exam-split-layout {
+      display: flex;
+      flex-direction: row;
+      height: calc(100vh - 110px);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #passage-pane, #questions-pane {
+      width: 50%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    @media (max-width: 767px) {
+      .exam-split-layout {
+        flex-direction: column;
+        height: calc(100vh - 148px);
+      }
+      #passage-pane, #questions-pane {
+        width: 100%;
+        height: 100%;
+        padding: 16px;
+      }
+      .mobile-pane-hidden {
+        display: none !important;
+      }
+    }
+
+    .cdi-pane {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .cdi-subpane {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .cdi-card {
+      background-color: var(--card-bg);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .cdi-input {
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .cdi-input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
+
+    .user-highlight {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Resizer Handle */
+    .resizer-bar {
+      width: 6px;
+      cursor: col-resize;
+      background-color: var(--border-color);
+      transition: background-color 0.15s;
+      flex-shrink: 0;
+    }
+    .resizer-bar:hover, .resizer-bar.active {
+      background-color: #0284c7;
+    }
+
+    /* Print Styles */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .cdi-card, .cdi-pane, .cdi-subpane {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .print-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="theme-black-on-white min-h-screen flex flex-col">
+
+  <!-- TOP EXAM HEADER BAR -->
+  <header class="bg-[#0f172a] text-white border-b border-slate-700 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 no-print">
+    <div class="flex items-center gap-3">
+      <div class="bg-red-600 text-white font-extrabold tracking-wider px-2.5 py-1 rounded text-sm sm:text-base shadow-sm">
+        IELTS
+      </div>
+      <div>
+        <h1 class="font-bold text-sm sm:text-base leading-tight text-white">
+          IELTS Academic — Test 2 <span class="hidden md:inline text-slate-300 font-normal">(Computer-Delivered Simulation)</span>
+        </h1>
+        <p id="header-subtitle" class="text-xs text-slate-400">Cambridge IELTS 16 • Official Format</p>
+      </div>
+    </div>
+
+    <!-- Center Timer (Visible during active exam) -->
+    <div id="timer-container" class="hidden items-center gap-2 bg-[#1e293b] border border-slate-600 px-3.5 py-1.5 rounded-lg shadow-inner">
+      <svg class="w-4 h-4 text-sky-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span id="timer-label" class="text-xs uppercase tracking-wider text-slate-300 font-semibold hidden sm:inline">Time Remaining:</span>
+      <span id="timer-display" class="font-mono font-bold text-base sm:text-lg text-amber-300">60:00</span>
+    </div>
+
+    <!-- Accessibility & Settings Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Text Size -->
+      <div class="flex items-center bg-[#1e293b] rounded-lg p-0.5 border border-slate-700" title="Adjust Text Size">
+        <button onclick="setFontSize('small')" id="btn-font-small" class="px-2 py-1 text-xs rounded hover:bg-slate-700 transition font-medium">A-</button>
+        <button onclick="setFontSize('standard')" id="btn-font-standard" class="px-2 py-1 text-xs rounded bg-sky-600 text-white font-bold transition">A</button>
+        <button onclick="setFontSize('large')" id="btn-font-large" class="px-2 py-1 text-xs rounded hover:bg-slate-700 transition font-bold">A+</button>
+      </div>
+
+      <!-- Contrast Theme -->
+      <select id="theme-selector" onchange="setTheme(this.value)" aria-label="Screen Contrast Theme"
+        class="bg-[#1e293b] text-white text-xs border border-slate-700 rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-400 cursor-pointer">
+        <option value="black-on-white">Black on White</option>
+        <option value="white-on-black">White on Black</option>
+        <option value="yellow-on-black">Yellow on Black</option>
+      </select>
+
+      <!-- Home / Reset Button -->
+      <button onclick="confirmReturnHome()" id="btn-home" class="hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+        Exit
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Text Highlight Toolbar (for Reading Passages) -->
+  <div id="highlight-toolbar" class="hidden fixed z-50 bg-[#0f172a] text-white shadow-xl border border-slate-600 rounded-lg px-2 py-1.5 flex items-center gap-2 text-xs">
+    <button onclick="applyHighlight()" class="flex items-center gap-1 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-semibold px-2.5 py-1 rounded transition">
+      <span class="w-2.5 h-2.5 rounded-full bg-yellow-600 inline-block"></span> Highlight
+    </button>
+    <button onclick="clearAllHighlights()" class="text-slate-300 hover:text-white px-2 py-1 rounded hover:bg-slate-800 transition">
+      Clear All
+    </button>
+  </div>
+
+  <!-- Custom Non-Blocking Modal Dialog -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="cdi-card max-w-md w-full rounded-xl border shadow-2xl p-6 transform transition-all">
+      <h3 id="modal-title" class="text-lg font-bold mb-2">Confirm Action</h3>
+      <p id="modal-message" class="text-sm opacity-85 mb-6 leading-relaxed">Are you sure you want to proceed?</p>
+      <div class="flex justify-end gap-3" id="modal-actions">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-400/40 text-sm font-medium hover:bg-slate-500/10 transition">Cancel</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: WELCOME & CANDIDATE INSTRUCTIONS SCREEN                       -->
+  <!-- ===================================================================== -->
+  <main id="view-welcome" class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="cdi-card max-w-4xl w-full rounded-2xl border shadow-lg overflow-hidden">
+      <div class="bg-[#1e293b] text-white p-6 sm:p-8 border-b border-slate-700">
+        <div class="inline-flex items-center gap-2 bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+          Cambridge IELTS 16 Academic • Practice Test 2
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Computer-Delivered IELTS Simulation</h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+          Experience authentic computer-based exam conditions with official timed modules, interactive split-screen passages, text highlighting, live word count, and instant band score evaluation.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Candidate Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="candidate-name" class="block text-xs font-semibold uppercase tracking-wider opacity-75 mb-1.5">Candidate Full Name</label>
+            <input type="text" id="candidate-name" placeholder="Enter student name (e.g., Sarah Tan)" value=""
+              class="cdi-input w-full rounded-lg px-3.5 py-2.5 text-sm font-medium" />
+          </div>
+          <div>
+            <label for="candidate-id" class="block text-xs font-semibold uppercase tracking-wider opacity-75 mb-1.5">Candidate Number (Optional)</label>
+            <input type="text" id="candidate-id" placeholder="e.g., 004821" value="002026"
+              class="cdi-input w-full rounded-lg px-3.5 py-2.5 text-sm font-medium" />
+          </div>
+        </div>
+
+        <!-- Exam Rules Summary -->
+        <div class="cdi-subpane rounded-xl border p-4 sm:p-5 space-y-3 text-sm">
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Instructions to Candidates
+          </h3>
+          <ul class="list-disc pl-5 space-y-1.5 opacity-90">
+            <li><strong>Academic Reading (60 minutes):</strong> 3 passages, 40 questions. Select text in any passage to highlight key evidence. Use the bottom question palette to track answered and flagged items.</li>
+            <li><strong>Academic Writing (60 minutes):</strong> Task 1 (minimum 150 words, suggested 20 mins) and Task 2 (minimum 250 words, suggested 40 mins). Spellcheck is disabled just like the official exam.</li>
+            <li><strong>Automatic Submission:</strong> When the countdown clock reaches <code class="font-mono font-bold">00:00</code>, your test is submitted automatically and graded immediately.</li>
+          </ul>
+        </div>
+
+        <!-- Module Selection Cards -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider opacity-75 mb-3">Select Test Mode</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Full Simulation -->
+            <button onclick="startExam('full')" class="text-left p-5 rounded-xl border-2 border-sky-600 bg-sky-600/5 hover:bg-sky-600/10 transition group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="bg-sky-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase">Recommended</span>
+                  <span class="font-mono text-xs font-bold text-sky-600">120 Mins</span>
+                </div>
+                <h4 class="font-bold text-base group-hover:text-sky-600 transition">Full Reading + Writing</h4>
+                <p class="text-xs opacity-80 mt-1.5">60 mins Reading followed immediately by 60 mins Writing, ending with a combined score report.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-sky-600 flex items-center gap-1">
+                Start Full Exam <span>&rarr;</span>
+              </div>
+            </button>
+
+            <!-- Reading Only -->
+            <button onclick="startExam('reading')" class="text-left p-5 rounded-xl border border-slate-400/50 hover:border-sky-500 hover:bg-sky-500/5 transition group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="bg-slate-500/20 text-xs font-semibold px-2.5 py-0.5 rounded-full">Module 1</span>
+                  <span class="font-mono text-xs font-bold opacity-75">60 Mins</span>
+                </div>
+                <h4 class="font-bold text-base group-hover:text-sky-600 transition">Reading Test Only</h4>
+                <p class="text-xs opacity-80 mt-1.5">3 Passages • 40 Questions. Instant raw score (out of 40), Band Score, and answer key explanations.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-sky-600 flex items-center gap-1">
+                Start Reading <span>&rarr;</span>
+              </div>
+            </button>
+
+            <!-- Writing Only -->
+            <button onclick="startExam('writing')" class="text-left p-5 rounded-xl border border-slate-400/50 hover:border-sky-500 hover:bg-sky-500/5 transition group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="bg-slate-500/20 text-xs font-semibold px-2.5 py-0.5 rounded-full">Module 2</span>
+                  <span class="font-mono text-xs font-bold opacity-75">60 Mins</span>
+                </div>
+                <h4 class="font-bold text-base group-hover:text-sky-600 transition">Writing Test Only</h4>
+                <p class="text-xs opacity-80 mt-1.5">Task 1 (Process Diagram) + Task 2 (Essay). Band rubric grading + Cambridge sample answers.</p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-sky-600 flex items-center gap-1">
+                Start Writing <span>&rarr;</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: READING TEST MODULE (SPLIT SCREEN)                            -->
+  <!-- ===================================================================== -->
+  <section id="view-reading" class="hidden flex-1 flex flex-col overflow-hidden">
+    <!-- Part Banner -->
+    <div class="cdi-subpane border-b px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
+      <div>
+        <span id="reading-part-title" class="font-bold">Part 1</span>
+        <span class="mx-2 opacity-40">|</span>
+        <span id="reading-part-instruction" class="opacity-85">Read the text and answer questions 1–13.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Mobile Pane Toggle Button -->
+        <div class="flex md:hidden rounded-lg overflow-hidden border border-sky-600">
+          <button type="button" id="btn-mobile-passage" onclick="setMobileReadingView('passage')" class="px-2.5 py-1 text-xs font-bold bg-sky-600 text-white">
+            Reading Text
+          </button>
+          <button type="button" id="btn-mobile-questions" onclick="setMobileReadingView('questions')" class="px-2.5 py-1 text-xs font-semibold">
+            Questions
+          </button>
+        </div>
+        <button type="button" onclick="openPassageEditor()" class="text-xs px-2.5 py-1 rounded border border-sky-500/50 text-sky-600 font-semibold hover:bg-sky-500/10 transition">
+          Load / Edit Passage Text
+        </button>
+        <button type="button" onclick="clearAllHighlights()" class="text-xs px-2.5 py-1 rounded border border-slate-400/40 hover:bg-slate-500/10 transition">
+          Clear Highlights
+        </button>
+      </div>
+    </div>
+
+    <!-- Split Screen Container -->
+    <div id="reading-split-container" class="exam-split-layout relative">
+      <!-- Left Pane: Passage Text -->
+      <div id="passage-pane" class="cdi-pane font-scale-standard border-r">
+        <div id="passage-content" class="max-w-3xl mx-auto space-y-4">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Resizer Handle (Desktop) -->
+      <div id="reading-resizer" class="resizer-bar hidden md:block" title="Drag to resize panes"></div>
+
+      <!-- Right Pane: Questions -->
+      <div id="questions-pane" class="cdi-subpane font-scale-standard">
+        <div id="questions-content" class="max-w-3xl mx-auto space-y-8 pb-12">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom CDI Question Palette & Navigation -->
+    <footer class="bg-[#0f172a] text-white border-t border-slate-700 px-3 py-2 shrink-0">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-2">
+        <!-- Passage Switcher Tabs -->
+        <div class="flex items-center gap-1.5 w-full lg:w-auto justify-between lg:justify-start">
+          <div class="flex items-center gap-1">
+            <button onclick="switchReadingPart(1)" id="tab-part-1" class="px-3 py-1.5 rounded text-xs font-bold bg-sky-600 text-white transition">
+              Part 1 (1–13)
+            </button>
+            <button onclick="switchReadingPart(2)" id="tab-part-2" class="px-3 py-1.5 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              Part 2 (14–26)
+            </button>
+            <button onclick="switchReadingPart(3)" id="tab-part-3" class="px-3 py-1.5 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              Part 3 (27–40)
+            </button>
+          </div>
+
+          <button onclick="confirmSubmitReading()" class="lg:hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded shadow transition">
+            Submit Reading
+          </button>
+        </div>
+
+        <!-- 1-40 Question Number Grid -->
+        <div id="question-palette" class="flex flex-wrap items-center justify-center gap-1 max-w-full overflow-x-auto py-0.5">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Submit Button (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2 shrink-0">
+          <span id="answered-counter" class="text-xs text-slate-300 font-medium mr-1">0/40 Answered</span>
+          <button onclick="confirmSubmitReading()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow transition">
+            Submit Reading
+          </button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: WRITING TEST MODULE (SPLIT SCREEN)                            -->
+  <!-- ===================================================================== -->
+  <section id="view-writing" class="hidden flex-1 flex flex-col h-[calc(100vh-56px)] overflow-hidden">
+    <!-- Task Banner -->
+    <div class="cdi-subpane border-b px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
+      <div>
+        <span id="writing-task-header" class="font-bold">Academic Writing Task 1</span>
+        <span class="mx-2 opacity-40">|</span>
+        <span id="writing-time-advice" class="opacity-85">You should spend about 20 minutes on this task. Write at least 150 words.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="writing-target-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-700 dark:text-amber-300">
+          Target: 150+ words
+        </span>
+      </div>
+    </div>
+
+    <!-- Split Screen Container -->
+    <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+      <!-- Left Pane: Task Prompt & SVG Diagram -->
+      <div id="writing-left-pane" class="cdi-pane w-full md:w-1/2 h-1/2 md:h-full overflow-y-auto p-5 sm:p-8 font-scale-standard border-b md:border-b-0 md:border-r">
+        <!-- Task 1 Prompt & Diagram -->
+        <div id="writing-prompt-1" class="max-w-2xl mx-auto space-y-5">
+          <div class="p-4 rounded-xl border cdi-subpane space-y-2">
+            <p class="font-semibold">The diagram below shows the manufacturing process for making sugar from sugar cane.</p>
+            <p class="font-semibold">Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+            <p class="text-xs opacity-75 pt-1">Write at least 150 words.</p>
+          </div>
+
+          <!-- Clean Custom SVG Diagram: How sugar is produced from sugar cane -->
+          <div class="bg-white text-slate-900 rounded-xl border border-slate-300 p-4 shadow-xs">
+            <h3 class="text-center font-bold text-base sm:text-lg text-slate-900 mb-3">
+              How sugar is produced from sugar cane
+            </h3>
+            <svg viewBox="0 0 760 590" class="w-full h-auto select-none" role="img" aria-label="Flowchart diagram showing 7 stages of sugar production from sugar cane">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+                </marker>
+              </defs>
+
+              <!-- STAGE 1: GROWING -->
+              <g transform="translate(275, 10)">
+                <circle cx="22" cy="20" r="14" fill="#0f172a" />
+                <text x="22" y="25" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">1</text>
+                <text x="44" y="19" fill="#0f172a" font-size="14" font-weight="bold">Growing</text>
+                <text x="44" y="36" fill="#475569" font-size="12">(12–18 months)</text>
+                <!-- Cane stalks illustration -->
+                <rect x="20" y="98" width="170" height="8" rx="4" fill="#854d0e" />
+                <g stroke="#15803d" stroke-width="4" stroke-linecap="round">
+                  <line x1="45" y1="98" x2="40" y2="52" />
+                  <line x1="65" y1="98" x2="62" y2="48" />
+                  <line x1="85" y1="98" x2="86" y2="50" />
+                  <line x1="105" y1="98" x2="108" y2="46" />
+                  <line x1="125" y1="98" x2="124" y2="50" />
+                  <line x1="145" y1="98" x2="148" y2="52" />
+                  <line x1="165" y1="98" x2="162" y2="55" />
+                </g>
+                <!-- Leaves -->
+                <path d="M40 58 Q25 48 20 56 M62 55 Q48 42 42 50 M108 52 Q122 40 130 48 M148 56 Q165 45 172 54" stroke="#22c55e" stroke-width="2.5" fill="none" />
+                <text x="198" y="76" fill="#334155" font-size="12" font-weight="600">Sugar canes</text>
+              </g>
+
+              <!-- Arrows 1 -> 2 -->
+              <line x1="350" y1="125" x2="295" y2="155" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+              <line x1="410" y1="125" x2="465" y2="155" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+
+              <!-- STAGE 2: HARVESTING -->
+              <g transform="translate(110, 160)">
+                <circle cx="245" cy="18" r="14" fill="#0f172a" />
+                <text x="245" y="23" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">2</text>
+                <text x="267" y="23" fill="#0f172a" font-size="14" font-weight="bold">Harvesting</text>
+
+                <!-- Left: Mechanical Harvester -->
+                <rect x="20" y="42" width="210" height="72" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+                <!-- Trailer & Tractor -->
+                <rect x="35" y="64" width="65" height="30" rx="3" fill="#64748b" />
+                <circle cx="50" cy="98" r="8" fill="#1e293b" />
+                <circle cx="85" cy="98" r="8" fill="#1e293b" />
+                <rect x="112" y="58" width="55" height="36" rx="4" fill="#0284c7" />
+                <rect x="142" y="46" width="22" height="16" rx="2" fill="#bae6fd" />
+                <circle cx="125" cy="98" r="10" fill="#1e293b" />
+                <circle cx="155" cy="98" r="8" fill="#1e293b" />
+                <path d="M135 58 L95 48 L75 62" stroke="#0f172a" stroke-width="3" fill="none" />
+                <text x="125" y="128" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">By machine</text>
+
+                <!-- Right: Manual Harvesting -->
+                <rect x="310" y="42" width="210" height="72" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+                <!-- Worker & Canes -->
+                <circle cx="365" cy="58" r="7" fill="#334155" />
+                <path d="M365 65 L360 86 L350 104 M360 86 L372 104 M363 72 L385 78" stroke="#334155" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                <line x1="385" y1="78" x2="405" y2="83" stroke="#94a3b8" stroke-width="3" />
+                <line x1="415" y1="104" x2="415" y2="52" stroke="#15803d" stroke-width="4" />
+                <line x1="430" y1="104" x2="432" y2="50" stroke="#15803d" stroke-width="4" />
+                <line x1="445" y1="104" x2="443" y2="54" stroke="#15803d" stroke-width="4" />
+                <text x="415" y="128" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">By hand</text>
+              </g>
+
+              <!-- Arrows 2 -> 3 -->
+              <line x1="310" y1="295" x2="350" y2="322" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+              <line x1="450" y1="295" x2="410" y2="322" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+
+              <!-- STAGE 3: CRUSHING -->
+              <g transform="translate(265, 325)">
+                <circle cx="55" cy="16" r="14" fill="#0f172a" />
+                <text x="55" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">3</text>
+                <text x="77" y="21" fill="#0f172a" font-size="14" font-weight="bold">Crushing</text>
+
+                <!-- Rollers -->
+                <circle cx="95" cy="68" r="18" fill="#94a3b8" stroke="#334155" stroke-width="2.5" />
+                <circle cx="135" cy="68" r="18" fill="#94a3b8" stroke="#334155" stroke-width="2.5" />
+                <!-- Canes entering top -->
+                <line x1="110" y1="30" x2="113" y2="55" stroke="#15803d" stroke-width="3.5" />
+                <line x1="118" y1="28" x2="116" y2="55" stroke="#15803d" stroke-width="3.5" />
+                <text x="18" y="46" fill="#334155" font-size="11" font-weight="600">Sugar canes</text>
+                <!-- Juice basin -->
+                <path d="M75 95 L155 95 L148 114 L82 114 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+                <path d="M115 84 L115 95" stroke="#eab308" stroke-width="4" />
+                <text x="35" y="108" fill="#334155" font-size="11" font-weight="600">Juice</text>
+              </g>
+
+              <!-- Arrow 3 -> 4 -->
+              <line x1="430" y1="422" x2="545" y2="395" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+
+              <!-- STAGE 4: PURIFYING JUICE -->
+              <g transform="translate(550, 345)">
+                <circle cx="20" cy="16" r="14" fill="#0f172a" />
+                <text x="20" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">4</text>
+                <text x="42" y="21" fill="#0f172a" font-size="14" font-weight="bold">Purifying juice</text>
+
+                <!-- Funnel -->
+                <polygon points="75,38 135,38 115,72 115,92 95,92 95,72" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+                <text x="5" y="64" fill="#334155" font-size="11" font-weight="600">Limestone</text>
+                <text x="18" y="77" fill="#334155" font-size="11" font-weight="600">filter</text>
+                <!-- Drop -->
+                <path d="M105 98 Q112 108 105 114 Q98 108 105 98 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+              </g>
+
+              <!-- Arrow 4 -> 5 -->
+              <line x1="625" y1="468" x2="585" y2="495" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+
+              <!-- STAGE 5: EVAPORATOR -->
+              <g transform="translate(415, 455)">
+                <circle cx="16" cy="16" r="14" fill="#0f172a" />
+                <text x="16" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">5</text>
+                <text x="36" y="18" fill="#0f172a" font-size="13.5" font-weight="bold">Evaporator</text>
+                <text x="36" y="33" fill="#475569" font-size="11">(juice becomes syrup)</text>
+
+                <!-- Boiler Tank -->
+                <rect x="65" y="55" width="46" height="52" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="2" />
+                <polygon points="65,55 111,55 96,42 80,42" fill="#475569" stroke="#1e293b" stroke-width="2" />
+                <!-- Steam -->
+                <path d="M84 38 Q78 30 85 24 M93 38 Q99 30 92 24" stroke="#94a3b8" stroke-width="2" fill="none" />
+                <!-- Fire/Heat -->
+                <path d="M72 118 Q78 106 83 118 Q88 104 93 118 Q98 106 104 118" stroke="#ea580c" stroke-width="2.5" fill="none" />
+                <text x="122" y="116" fill="#ea580c" font-size="11" font-weight="bold">Heat</text>
+              </g>
+
+              <!-- Arrow 5 -> 6 -->
+              <line x1="465" y1="538" x2="395" y2="538" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+
+              <!-- STAGE 6: CENTRIFUGE -->
+              <g transform="translate(215, 455)">
+                <circle cx="16" cy="16" r="14" fill="#0f172a" />
+                <text x="16" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">6</text>
+                <text x="36" y="18" fill="#0f172a" font-size="13.5" font-weight="bold">Centrifuge</text>
+                <text x="36" y="33" fill="#475569" font-size="11">(separates sugar</text>
+                <text x="36" y="46" fill="#475569" font-size="11">crystals from syrup)</text>
+
+                <!-- Spinning Drum -->
+                <circle cx="115" cy="86" r="30" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" />
+                <circle cx="115" cy="86" r="14" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
+                <path d="M100 70 A 22 22 0 0 1 132 72" stroke="#0284c7" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+                <path d="M130 102 A 22 22 0 0 1 98 100" stroke="#0284c7" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+              </g>
+
+              <!-- Arrow 6 -> 7 -->
+              <line x1="275" y1="528" x2="210" y2="495" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arrow)" />
+
+              <!-- STAGE 7: DRYING AND COOLING -->
+              <g transform="translate(25, 390)">
+                <circle cx="16" cy="16" r="14" fill="#0f172a" />
+                <text x="16" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">7</text>
+                <text x="36" y="21" fill="#0f172a" font-size="13.5" font-weight="bold">Drying and cooling</text>
+
+                <!-- Final Sugar Cylinder -->
+                <rect x="48" y="45" width="76" height="72" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2" />
+                <ellipse cx="86" cy="45" rx="38" ry="9" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <!-- Sugar granules -->
+                <circle cx="75" cy="44" r="1.5" fill="#64748b" />
+                <circle cx="86" cy="46" r="1.5" fill="#64748b" />
+                <circle cx="96" cy="44" r="1.5" fill="#64748b" />
+                <text x="134" y="54" fill="#0f172a" font-size="12" font-weight="bold">Sugar</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Task 2 Prompt -->
+        <div id="writing-prompt-2" class="hidden max-w-2xl mx-auto space-y-5">
+          <div class="p-5 rounded-xl border cdi-subpane space-y-4">
+            <p class="text-xs uppercase tracking-wider font-bold opacity-70">Write about the following topic:</p>
+            <div class="p-4 rounded-lg border-l-4 border-sky-600 bg-sky-600/5 font-semibold text-base sm:text-lg leading-relaxed">
+              In their advertising, businesses nowadays usually emphasise that their products are new in some way.
+              <br /><br />
+              Why is this? Do you think it is a positive or negative development?
+            </div>
+            <p class="font-medium">Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>
+            <p class="text-xs opacity-75">Write at least 250 words.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Pane: Plain Text Editor (Spellcheck Disabled) -->
+      <div class="cdi-subpane w-full md:w-1/2 h-1/2 md:h-full flex flex-col p-4 sm:p-6">
+        <!-- Editor Toolbar (Cut / Copy / Paste like CDI) -->
+        <div class="flex items-center justify-between gap-2 mb-2.5 shrink-0">
+          <div class="flex items-center gap-1.5">
+            <button onclick="editorAction('cut')" class="px-2.5 py-1 text-xs font-medium rounded border border-slate-400/40 hover:bg-slate-500/10 transition">Cut</button>
+            <button onclick="editorAction('copy')" class="px-2.5 py-1 text-xs font-medium rounded border border-slate-400/40 hover:bg-slate-500/10 transition">Copy</button>
+            <button onclick="editorAction('paste')" class="px-2.5 py-1 text-xs font-medium rounded border border-slate-400/40 hover:bg-slate-500/10 transition">Paste</button>
+          </div>
+          <span id="editor-clipboard-msg" class="text-xs text-sky-600 font-medium opacity-0 transition-opacity">Copied!</span>
+        </div>
+
+        <!-- Textarea Task 1 -->
+        <textarea id="essay-task-1" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+          oninput="updateWordCount(1)"
+          placeholder="Type your Writing Task 1 response here (minimum 150 words)..."
+          class="cdi-input flex-1 w-full rounded-xl p-4 sm:p-5 resize-none font-scale-standard leading-relaxed"></textarea>
+
+        <!-- Textarea Task 2 -->
+        <textarea id="essay-task-2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+          oninput="updateWordCount(2)"
+          placeholder="Type your Writing Task 2 essay here (minimum 250 words)..."
+          class="hidden cdi-input flex-1 w-full rounded-xl p-4 sm:p-5 resize-none font-scale-standard leading-relaxed"></textarea>
+
+        <!-- Live Word Counter Footer -->
+        <div class="mt-2.5 flex items-center justify-between text-xs sm:text-sm font-semibold shrink-0">
+          <div>
+            Words: <span id="current-word-count" class="font-mono text-base text-sky-600">0</span>
+            <span id="word-count-status" class="ml-2 text-xs font-normal opacity-75">(Minimum 150 words)</span>
+          </div>
+          <div class="text-xs opacity-70">
+            Spellcheck disabled (Exam Mode)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Task Switcher Bar -->
+    <footer class="bg-[#0f172a] text-white border-t border-slate-700 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2">
+        <button onclick="switchWritingTask(1)" id="tab-writing-1" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white transition flex items-center gap-2">
+          <span>Part 1: Task 1</span>
+          <span id="badge-w1-words" class="bg-slate-900/50 px-2 py-0.5 rounded text-[11px] font-mono">0w</span>
+        </button>
+        <button onclick="switchWritingTask(2)" id="tab-writing-2" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-2">
+          <span>Part 2: Task 2</span>
+          <span id="badge-w2-words" class="bg-slate-900/50 px-2 py-0.5 rounded text-[11px] font-mono">0w</span>
+        </button>
+      </div>
+
+      <button onclick="confirmSubmitWriting()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-lg shadow transition">
+        Finish &amp; Grade Test
+      </button>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: RESULTS, BAND SCORE & EXAMINER FEEDBACK DASHBOARD             -->
+  <!-- ===================================================================== -->
+  <section id="view-results" class="hidden flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-8">
+    <!-- Top Summary Banner -->
+    <div class="cdi-card rounded-2xl border shadow-lg overflow-hidden">
+      <div class="bg-[#0f172a] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-sky-400 font-bold">Official Practice Test Report</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Cambridge IELTS 16 — Test 2 Results</h2>
+          <p class="text-slate-300 text-sm mt-1">
+            Candidate: <strong id="res-candidate-name" class="text-white">Student</strong> •
+            ID: <span id="res-candidate-id" class="font-mono">002026</span> •
+            Date: <span id="res-date"></span>
+          </p>
+        </div>
+        <div class="flex items-center gap-3 no-print">
+          <button onclick="window.print()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Print / Save PDF Report
+          </button>
+          <button onclick="resetEntireTest()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            Retake Test
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Cards Grid -->
+      <div id="score-cards-grid" class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Reading Score Card -->
+        <div id="res-reading-card" class="cdi-subpane rounded-xl border p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-70">Academic Reading</span>
+              <span id="res-reading-raw" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-sky-600/15 text-sky-600">0 / 40</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-4xl font-extrabold text-sky-600" id="res-reading-band">—</span>
+              <span class="text-xs font-semibold opacity-75">IELTS Band</span>
+            </div>
+            <p id="res-reading-cefr" class="text-xs font-semibold mt-1 opacity-80">CEFR Level: —</p>
+          </div>
+          <p id="res-reading-advice" class="text-xs opacity-80 mt-4 pt-3 border-t border-slate-400/20 leading-relaxed"></p>
+        </div>
+
+        <!-- Writing Score Card -->
+        <div id="res-writing-card" class="cdi-subpane rounded-xl border p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-70">Academic Writing</span>
+              <span id="res-writing-subbands" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-indigo-600/15 text-indigo-600">T1: — | T2: —</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-4xl font-extrabold text-indigo-600" id="res-writing-band">—</span>
+              <span class="text-xs font-semibold opacity-75">Estimated Band</span>
+            </div>
+            <p id="res-writing-cefr" class="text-xs font-semibold mt-1 opacity-80">Weighted (1/3 T1 + 2/3 T2)</p>
+          </div>
+          <p id="res-writing-advice" class="text-xs opacity-80 mt-4 pt-3 border-t border-slate-400/20 leading-relaxed"></p>
+        </div>
+
+        <!-- Combined Average Card -->
+        <div id="res-overall-card" class="cdi-subpane rounded-xl border p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider opacity-70">Combined Average</span>
+              <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-600/15 text-emerald-600">R + W</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-4xl font-extrabold text-emerald-600" id="res-overall-band">—</span>
+              <span class="text-xs font-semibold opacity-75">Average Band</span>
+            </div>
+            <p id="res-overall-descriptor" class="text-xs font-semibold mt-1 opacity-80">—</p>
+          </div>
+          <p class="text-xs opacity-80 mt-4 pt-3 border-t border-slate-400/20 leading-relaxed">
+            Official IELTS scores are reported in whole and half bands (1.0 to 9.0).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- READING BREAKDOWN SECTION -->
+    <div id="results-reading-section" class="cdi-card rounded-2xl border shadow-md p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 border-slate-400/30">
+        <div>
+          <h3 class="text-xl font-bold">Reading Answer Key &amp; Question Breakdown</h3>
+          <p class="text-xs opacity-75 mt-0.5">Review every question, compare your response with the Cambridge answer key, and read passage explanations.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-600" id="res-correct-count">0 Correct</span>
+          <span class="px-2.5 py-1 rounded bg-rose-500/15 text-rose-600" id="res-incorrect-count">0 Incorrect</span>
+        </div>
+      </div>
+
+      <!-- Passage sub-scores -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="cdi-subpane p-3 rounded-lg border flex justify-between items-center">
+          <span class="font-semibold">Passage 1 (Q1–13): Uffington White Horse</span>
+          <span id="p1-score-badge" class="font-mono font-bold text-sky-600">0/13</span>
+        </div>
+        <div class="cdi-subpane p-3 rounded-lg border flex justify-between items-center">
+          <span class="font-semibold">Passage 2 (Q14–26): I contain multitudes</span>
+          <span id="p2-score-badge" class="font-mono font-bold text-sky-600">0/13</span>
+        </div>
+        <div class="cdi-subpane p-3 rounded-lg border flex justify-between items-center">
+          <span class="font-semibold">Passage 3 (Q27–40): Wise decisions</span>
+          <span id="p3-score-badge" class="font-mono font-bold text-sky-600">0/14</span>
+        </div>
+      </div>
+
+      <!-- Table of 40 Questions -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-400/40 opacity-80">
+              <th class="py-2.5 px-3 font-bold">Q#</th>
+              <th class="py-2.5 px-3 font-bold">Your Answer</th>
+              <th class="py-2.5 px-3 font-bold">Official Key</th>
+              <th class="py-2.5 px-3 font-bold">Result</th>
+              <th class="py-2.5 px-3 font-bold">Explanation &amp; Passage Reference</th>
+            </tr>
+          </thead>
+          <tbody id="reading-breakdown-tbody" class="divide-y divide-slate-400/20">
+            <!-- Rendered via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- WRITING EVALUATION & SAMPLE ANSWERS SECTION -->
+    <div id="results-writing-section" class="cdi-card rounded-2xl border shadow-md p-6 sm:p-8 space-y-8 print-break">
+      <div class="border-b pb-4 border-slate-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xl font-bold">Writing Assessment &amp; Examiner Rubric Breakdown</h3>
+          <p class="text-xs opacity-75 mt-0.5">Evaluated across the 4 official IELTS Writing assessment criteria with actionable improvement guidance.</p>
+        </div>
+        <button onclick="toggleSampleAnswers()" id="btn-toggle-samples" class="no-print bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow transition">
+          Show Cambridge Sample Answers
+        </button>
+      </div>
+
+      <!-- Task 1 & Task 2 Evaluation Cards -->
+      <div id="writing-feedback-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Student Submitted Essays Display -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+        <div class="cdi-subpane rounded-xl border p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm">Your Task 1 Response</h4>
+            <span id="submitted-w1-words" class="text-xs font-mono font-semibold opacity-75">0 words</span>
+          </div>
+          <div id="submitted-w1-text" class="text-xs sm:text-sm whitespace-pre-wrap leading-relaxed opacity-90 p-3 rounded-lg border border-slate-400/20 cdi-pane min-h-[120px]"></div>
+        </div>
+
+        <div class="cdi-subpane rounded-xl border p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm">Your Task 2 Essay</h4>
+            <span id="submitted-w2-words" class="text-xs font-mono font-semibold opacity-75">0 words</span>
+          </div>
+          <div id="submitted-w2-text" class="text-xs sm:text-sm whitespace-pre-wrap leading-relaxed opacity-90 p-3 rounded-lg border border-slate-400/20 cdi-pane min-h-[120px]"></div>
+        </div>
+      </div>
+
+      <!-- Cambridge Official Sample Answers (Pages 133-134) -->
+      <div id="cambridge-samples-panel" class="hidden space-y-6 pt-4 border-t border-slate-400/30">
+        <h4 class="text-lg font-bold text-indigo-600">Cambridge IELTS 16 — Official Candidate Sample Answers &amp; Examiner Comments</h4>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Sample Task 1 -->
+          <div class="cdi-subpane rounded-xl border p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">Test 2, Writing Task 1 Sample</span>
+              <span class="bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold px-2.5 py-0.5 rounded-full">Band 6.0</span>
+            </div>
+            <p class="text-xs leading-relaxed opacity-90 italic border-l-2 border-indigo-500 pl-3">
+              "The diagram illustrates the process by which sugar is produced from sugar cane. The process consists of seven steps of various time length, starting by farming sugar canes and ending by dry sugar ready to use.<br/><br/>
+              First, sugarcane is farmed and nourished for a period of 12 to 18 months, which is the longest step in the whole process. Second, sugar cane get harvested by the means of two ways, either manually or using specialized vehicles. Third, the harvested sugar cane go through the step of crushing, resulting in liquid form called juice.<br/><br/>
+              The fourth step involves purifying the juice through Limestone filters. The purified juice now goes through the fifth step, which put it under extreme heat to allow it to evaporate to get syrup out from it. Then the syrup is centrifuged to separate sugar crystals from syrup. Once that happend the sugar is taken into the last phase of drying and cooling, which finalise the process and produce ready-to-use sugar that is packed and ready for sale."
+            </p>
+            <div class="text-xs bg-indigo-500/10 p-3 rounded-lg space-y-1">
+              <p class="font-bold text-indigo-600">Examiner's Comment:</p>
+              <p class="opacity-85 leading-relaxed">
+                There is an overview presented in the first paragraph which summarises the process into the farming stages and the drying stages. This summary could be more detailed, e.g. farming, crushing, separating and drying stages. The ideas are presented in three paragraphs and follow the logical sequence of the process. Cohesive devices are basic [First | Second | Third | fourth] and there is some repetition, but there is a clear progression. Spelling is generally accurate and the vocabulary conveys the message well, with some range [the longest step | specialized vehicles | liquid]. Grammatical range is weaker and there are a number of errors [get harvested / is harvested] including third-person endings [go through / goes through | put / puts].
+              </p>
+            </div>
+          </div>
+
+          <!-- Sample Task 2 -->
+          <div class="cdi-subpane rounded-xl border p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">Test 2, Writing Task 2 Sample</span>
+              <span class="bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold px-2.5 py-0.5 rounded-full">Band 4.5</span>
+            </div>
+            <p class="text-xs leading-relaxed opacity-90 italic border-l-2 border-indigo-500 pl-3">
+              "In their advertising, businesses nowadays sometimes stress that their products are new in some way. From my point of view, some businesses want to have good products to give to the people, but usually they worry about their products are newer than some other's businesses products.<br/><br/>
+              In think it is a negative development, because when businesses stress about the quality of their products, sometimes they do something wrong while they are producing them. It is good when the businesses take care of and look after their products but with a limit. According to some experts, when you take a lot of care of something, you will probably do some things, about it, wrong.<br/><br/>
+              From my own experience, I was trying to make three school projects, which my teachers asked me to do, and despite my hard work and because I was stressed about the projects I had to do, I finally failed because I had made a lot of mistakes.<br/><br/>
+              To sum up, businesses nowadays should not stress about their products being new in some way. Besides that they should calm down and be careful on what they are producing."
+            </p>
+            <div class="text-xs bg-indigo-500/10 p-3 rounded-lg space-y-1">
+              <p class="font-bold text-indigo-600">Examiner's Comment:</p>
+              <p class="opacity-85 leading-relaxed">
+                This response does not really address the requirements of the question. There is a view expressed at the beginning of the second paragraph [a negative development] but mainly, the writer is talking about the quality of products rather than advertising. In the third paragraph, an example is given about an unsuccessful school project which is not relevant to the question either. Ideas are not arranged coherently, as they do not address the task given. Paragraphing is not helpful and there is a one-sentence paragraph. Vocabulary is not appropriate as it does not focus on the question set. Sentence structure shows a mix of simple and more complex forms with a range of tenses and modal and comparative structures. There are a number of errors but they do not reduce communication.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & CAMBRIDGE IELTS 16 TEST 2 DATA                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. READING PASSAGES METADATA & FULL TEXTS (TEST 2)
+    // -----------------------------------------------------------------------
+    const DEFAULT_READING_DATA = {
+      1: {
+        partTitle: "Part 1",
+        instruction: "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.",
+        title: "The White Horse of Uffington",
+        subtitle: "Cambridge IELTS 16 — Academic Test 2, Reading Passage 1",
+        paragraphs: [
+          "The cutting of huge figures or 'geoglyphs' into the earth of English hillsides has taken place for more than 3,000 years. There are 56 hill figures scattered around England, with the vast majority on the chalk downlands of the country's southern counties. The figures include giants, horses, crosses and regimental badges. Although the majority of these geoglyphs date within the last 300 years or so, there are one or two that are much older.",
+          "The most famous of these figures is perhaps also the most mysterious – the Uffington White Horse in Oxfordshire. The White Horse has recently been re-dated and shown to be even older than its previously assigned ancient pre-Roman Iron Age* date. More controversial is the date of the enigmatic Long Man of Wilmington in Sussex. While many historians are convinced the figure is prehistoric, others believe that it was the work of an artistic monk from a nearby priory and was created between the 11th and 15th centuries.",
+          "The method of cutting these huge figures was simply to remove the overlying grass to reveal the gleaming white chalk below. However, the grass would soon grow over the geoglyph again unless it was regularly cleaned or scoured by a fairly large team of people. One reason that the vast majority of hill figures have disappeared is that when the traditions associated with the figures faded, people no longer bothered or remembered to clear away the grass to expose the chalk outline. Furthermore, over hundreds of years the outlines would sometimes change due to people not always cutting in exactly the same place, thus creating a different shape to the original geoglyph. The fact that any ancient hill figures survive at all in England today is testament to the strength and continuity of local customs and beliefs which, in one case at least, must stretch back over millennia.",
+          "The Uffington White Horse is a unique, stylised representation of a horse consisting of a long, sleek back, thin disjointed legs, a streaming tail, and a bird-like beaked head. The elegant creature almost melts into the landscape. The horse is situated 2.5 km from Uffington village on a steep slope close to the Late Bronze Age* (c. 7th century BCE) hillfort of Uffington Castle and below the Ridgeway, a long-distance Neolithic** track.",
+          "The Uffington Horse is also surrounded by Bronze Age burial mounds. It is not far from the Bronze Age cemetery of Lambourn Seven Barrows, which consists of more than 30 well-preserved burial mounds. The carving has been placed in such a way as to make it extremely difficult to see from close quarters, and like many geoglyphs is best appreciated from the air. Nevertheless, there are certain areas of the Vale of the White Horse, the valley containing and named after the enigmatic creature, from which an adequate impression may be gained. Indeed on a clear day the carving can be seen from up to 30 km away.",
+          "The earliest evidence of a horse at Uffington is from the 1070s CE when 'White Horse Hill' is mentioned in documents from the nearby Abbey of Abingdon, and the first reference to the horse itself is soon after, in 1190 CE. However, the carving is believed to date back much further than that. Due to the similarity of the Uffington White Horse to the stylised depictions of horses on 1st century BCE coins, it had been thought that the creature must also date to that period.",
+          "However, in 1995 Optically Stimulated Luminescence (OSL) testing was carried out by the Oxford Archaeological Unit on soil from two of the lower layers of the horse's body, and from another cut near the base. The result was a date for the horse's construction somewhere between 1400 and 600 BCE – in other words, it had a Late Bronze Age or Early Iron Age origin.",
+          "The latter end of this date range would tie the carving of the horse in with occupation of the nearby Uffington hillfort, indicating that it may represent a tribal emblem marking the land of the inhabitants of the hillfort. Alternatively, the carving may have been carried out during a Bronze or Iron Age ritual. Some researchers see the horse as representing the Celtic*** horse goddess Epona, who was worshipped as a protector of horses, and for her associations with fertility. However, the cult of Epona was not imported from Gaul (France) until around the first century CE. This date is at least six centuries after the Uffington Horse was probably carved. Nevertheless, the horse had great ritual and economic significance during the Bronze and Iron Ages, as attested by its depictions on jewellery and other metal objects. It is possible that the carving represents a goddess in native mythology, such as Rhiannon, described in later Welsh mythology as a beautiful woman dressed in gold and riding a white horse.",
+          "The fact that geoglyphs can disappear easily, along with their associated rituals and meaning, indicates that they were never intended to be anything more than temporary gestures. But this does not lessen their importance. These giant carvings are a fascinating glimpse into the minds of their creators and how they viewed the landscape in which they lived."
+        ],
+        footnotes: [
+          "*Iron Age: a period (in Britain 800 BCE – 43 CE) that is characterised by the use of iron tools",
+          "*Bronze Age: a period (in Britain c. 2,500 BCE – 800 BCE) that is characterised by the development of bronze tools",
+          "**Neolithic: a period (in Britain c. 4,000 BCE – c. 2,500 BCE) that is significant for the spread of agricultural practices, and the use of stone tools",
+          "***Celtic: an ancient people who migrated from Europe to Britain before the Romans"
+        ]
+      },
+      2: {
+        partTitle: "Part 2",
+        instruction: "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.",
+        title: "I contain multitudes",
+        subtitle: "Wendy Moore reviews Ed Yong’s book about microbes",
+        paragraphs: [
+          "Microbes, most of them bacteria, have populated this planet since long before animal life developed and they will outlive us. Invisible to the naked eye, they are ubiquitous. They inhabit the soil, air, rocks and water and are present within every form of life, from seaweed and coral to dogs and humans. And, as Yong explains in his utterly absorbing and hugely important book, we mess with them at our peril.",
+          "Every species has its own colony of microbes, called a ‘microbiome’, and these microbes vary not only between species but also between individuals and within different parts of each individual. What is amazing is that while the number of human cells in the average person is about 30 trillion, the number of microbial ones is higher – about 39 trillion. At best, Yong informs us, we are only 50 per cent human. Indeed, some scientists even suggest we should think of each species and its microbes as a single unit, dubbed a ‘holobiont’.",
+          "In each human there are microbes that live only in the stomach, the mouth or the armpit and by and large they do so peacefully. So ‘bad’ microbes are just microbes out of context. Microbes that sit contentedly in the human gut (where there are more microbes than there are stars in the galaxy) can become deadly if they find their way into the bloodstream. These communities are constantly changing too. The right hand shares just one sixth of its microbes with the left hand. And, of course, we are surrounded by microbes. Every time we eat, we swallow a million microbes in each gram of food; we are continually swapping microbes with other humans, pets and the world at large.",
+          "It’s a fascinating topic and Yong, a young British science journalist, is an extraordinarily adept guide. Writing with lightness and panache, he has a knack of explaining complex science in terms that are both easy to understand and totally enthralling. Yong is on a mission. Leading us gently by the hand, he takes us into the world of microbes – a bizarre, alien planet – in a bid to persuade us to love them as much as he does. By the end, we do.",
+          "For most of human history we had no idea that microbes existed. The first man to see these extraordinarily potent creatures was a Dutch lens-maker called Antony van Leeuwenhoek in the 1670s. Using microscopes of his own design that could magnify up to 270 times, he examined a drop of water from a nearby lake and found it teeming with tiny creatures he called ‘animalcules’. It wasn’t until nearly two hundred years later that the research of French biologist Louis Pasteur indicated that some microbes caused disease. It was Pasteur’s ‘germ theory’ that gave bacteria the poor image that endures today.",
+          "Yong’s book is in many ways a plea for microbial tolerance, pointing out that while fewer than one hundred species of bacteria bring disease, many thousands more play a vital role in maintaining our health. The book also acknowledges that our attitude towards bacteria is not a simple one. We tend to see the dangers posed by bacteria, yet at the same time we are sold yoghurts and drinks that supposedly nurture ‘friendly’ bacteria. In reality, says Yong, bacteria should not be viewed as either friends or foes, villains or heroes. Instead we should realise we have a symbiotic relationship, that can be mutually beneficial or mutually destructive.",
+          "What then do these millions of organisms do? The answer is pretty much everything. New research is now unravelling the ways in which bacteria aid digestion, regulate our immune systems, eliminate toxins, produce vitamins, affect our behaviour and even combat obesity. ‘They actually help us become who we are,’ says Yong. But we are facing a growing problem. Our obsession with hygiene, our overuse of antibiotics and our unhealthy, low-fibre diets are disrupting the bacterial balance and may be responsible for soaring rates of allergies and immune problems, such as inflammatory bowel disease (IBD).",
+          "The most recent research actually turns accepted norms upside down. For example, there are studies indicating that the excessive use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay. Other studies show that keeping a dog as a pet gives children early exposure to a diverse range of bacteria, which may help protect them against allergies later.",
+          "The readers of Yong’s book must be prepared for a decidedly unglamorous world. Among the less appealing case studies is one about a fungus that is wiping out entire populations of frogs and that can be halted by a rare microbial bacterium. Another is about squid that carry luminescent bacteria that protect them against predators. However, if you can overcome your distaste for some of the investigations, the reasons for Yong’s enthusiasm become clear. The microbial world is a place of wonder. Already, in an attempt to stop mosquitoes spreading dengue fever – a disease that infects 400 million people a year – mosquitoes are being loaded with a bacterium to block the disease. In the future, our ability to manipulate microbes means we could construct buildings with useful microbes built into their walls to fight off infections. Just imagine a neonatal hospital ward coated in a specially mixed cocktail of microbes so that babies get the best start in life."
+        ],
+        footnotes: []
+      },
+      3: {
+        partTitle: "Part 3",
+        instruction: "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.",
+        title: "How to make wise decisions",
+        subtitle: "Cambridge IELTS 16 — Academic Test 2, Reading Passage 3",
+        paragraphs: [
+          "Across cultures, wisdom has been considered one of the most revered human qualities. Although the truly wise may seem few and far between, empirical research examining wisdom suggests that it isn’t an exceptional trait possessed by a small handful of bearded philosophers after all – in fact, the latest studies suggest that most of us have the ability to make wise decisions, given the right context.",
+          "‘It appears that experiential, situational, and cultural factors are even more powerful in shaping wisdom than previously imagined,’ says Associate Professor Igor Grossmann of the University of Waterloo in Ontario, Canada. ‘Recent empirical findings from cognitive, developmental, social, and personality psychology cumulatively suggest that people’s ability to reason wisely varies dramatically across experiential and situational contexts. Understanding the role of such contextual factors offers unique insights into understanding wisdom in daily life, as well as how it can be enhanced and taught.’",
+          "It seems that it’s not so much that some people simply possess wisdom and others lack it, but that our ability to reason wisely depends on a variety of external factors. ‘It is impossible to characterize thought processes attributed to wisdom without considering the role of contextual factors,’ explains Grossmann. ‘In other words, wisdom is not solely an “inner quality” but rather unfolds as a function of situations people happen to be in. Some situations are more likely to promote wisdom than others.’",
+          "Coming up with a definition of wisdom is challenging, but Grossmann and his colleagues have identified four key characteristics as part of a framework of wise reasoning. One is intellectual humility or recognition of the limits of our own knowledge, and another is appreciation of perspectives wider than the issue at hand. Sensitivity to the possibility of change in social relations is also key, along with compromise or integration of different attitudes and beliefs.",
+          "Grossmann and his colleagues have also found that one of the most reliable ways to support wisdom in our own day-to-day decisions is to look at scenarios from a third-party perspective, as though giving advice to a friend. Research suggests that when adopting a first-person viewpoint we focus on ‘the focal features of the environment’ and when we adopt a third-person, ‘observer’ viewpoint we reason more broadly and focus more on interpersonal and moral ideals such as justice and impartiality. Looking at problems from this more expansive viewpoint appears to foster cognitive processes related to wise decisions.",
+          "What are we to do, then, when confronted with situations like a disagreement with a spouse or negotiating a contract at work, that require us to take a personal stake? Grossmann argues that even when we aren’t able to change the situation, we can still evaluate these experiences from different perspectives.",
+          "For example, in one experiment that took place during the peak of a recent economic recession, graduating college seniors were asked to reflect on their job prospects. The students were instructed to imagine their career either ‘as if you were a distant observer’ or ‘before your own eyes as if you were right there’. Participants in the group assigned to the ‘distant observer’ role displayed more wisdom-related reasoning (intellectual humility and recognition of change) than did participants in the control group.",
+          "In another study, couples in long-term romantic relationships were instructed to visualize an unresolved relationship conflict either through the eyes of an outsider or from their own perspective. Participants then discussed the incident with their partner for 10 minutes, after which they wrote down their thoughts about it. Couples in the ‘other’s eyes’ condition were significantly more likely to rely on wise reasoning – recognizing others’ perspectives and searching for a compromise – compared to the couples in the egocentric condition.",
+          "‘Ego-decentering promotes greater focus on others and enables a bigger picture, conceptual view of the experience, affording recognition of intellectual humility and change,’ says Grossmann.",
+          "We might associate wisdom with intelligence or particular personality traits, but research shows only a small positive relationship between wise thinking and crystallized intelligence and the personality traits of openness and agreeableness. ‘It is remarkable how much people can vary in their wisdom from one situation to the next, and how much stronger such contextual effects are for understanding the relationship between wise judgment and its social and affective outcomes as compared to the generalized “traits”,’ Grossmann explains. ‘That is, knowing how wisely a person behaves in a given situation is more informative for understanding their emotions or likelihood to forgive [or] retaliate as compared to knowing whether the person may be wise “in general”.’"
+        ],
+        footnotes: []
+      }
+    };
+
+    // Clone defaults and restore any custom saved passages from localStorage
+    const READING_DATA = JSON.parse(JSON.stringify(DEFAULT_READING_DATA));
+    try {
+      const savedCustom = localStorage.getItem('ielts_t2_custom_passages');
+      if (savedCustom) {
+        const parsed = JSON.parse(savedCustom);
+        [1, 2, 3].forEach(p => {
+          if (parsed[p] && Array.isArray(parsed[p].paragraphs)) {
+            const validParas = parsed[p].paragraphs.filter(txt => typeof txt === 'string' && txt.trim().length > 0);
+            if (validParas.length > 0) {
+              READING_DATA[p].title = parsed[p].title || READING_DATA[p].title;
+              READING_DATA[p].paragraphs = validParas;
+            }
+          }
+        });
+      }
+    } catch (e) {
+      localStorage.removeItem('ielts_t2_custom_passages');
+    }
+
+    // Official Cambridge IELTS 16 Test 2 Reading Answer Key (Questions 1-40)
+    const ANSWER_KEY = {
+      1: { part: 1, answer: ["TRUE"], explanation: "Para 1: 'with the vast majority on the chalk downlands of the country's southern counties.'" },
+      2: { part: 1, answer: ["NOT GIVEN"], explanation: "Para 1 lists giants, horses, crosses, and badges, without comparing their frequencies." },
+      3: { part: 1, answer: ["TRUE"], explanation: "Para 2: 'The White Horse has recently been re-dated and shown to be even older than its previously assigned... date.'" },
+      4: { part: 1, answer: ["FALSE"], explanation: "Para 2: 'More controversial is the date of the enigmatic Long Man of Wilmington... While many historians... others believe...'" },
+      5: { part: 1, answer: ["FALSE"], explanation: "Para 3: 'The method of cutting these huge figures was simply to remove the overlying grass to reveal the gleaming white chalk below.'" },
+      6: { part: 1, answer: ["TRUE"], explanation: "Para 3: 'One reason that the vast majority of hill figures have disappeared is that... people no longer bothered...'" },
+      7: { part: 1, answer: ["TRUE"], explanation: "Para 3: 'over hundreds of years the outlines would sometimes change due to people not always cutting in exactly the same place'." },
+      8: { part: 1, answer: ["NOT GIVEN"], explanation: "The passage notes its fame and mystery, but never attributes its fame to its size." },
+      9: { part: 1, answer: ["RIDGEWAY"], explanation: "Para 4: 'below the Ridgeway, a long-distance Neolithic track.'" },
+      10: { part: 1, answer: ["DOCUMENTS"], explanation: "Para 6: 'when White Horse Hill is mentioned in documents from the nearby Abbey of Abingdon'." },
+      11: { part: 1, answer: ["SOIL"], explanation: "Para 7: 'testing was carried out... on soil from two of the lower layers of the horse's body'." },
+      12: { part: 1, answer: ["FERTILITY"], explanation: "Para 8: 'worshipped as a protector of horses, and for her associations with fertility.'" },
+      13: { part: 1, answer: ["RHIANNON"], explanation: "Para 8: 'represents a goddess in native mythology, such as Rhiannon'." },
+      14: { part: 2, answer: ["D"], explanation: "Para 1: 'Microbes... have populated this planet since long before animal life developed and they will outlive us.'" },
+      15: { part: 2, answer: ["C"], explanation: "Para 2: 'What is amazing is that while the number of human cells... is about 30 trillion, the number of microbial ones is higher – about 39 trillion.'" },
+      16: { part: 2, answer: ["A"], explanation: "Para 5 describes how Antony van Leeuwenhoek used custom microscopes in the 1670s to first observe microbes." },
+      17: { part: 2, answer: ["G"], explanation: "Para 6: 'while fewer than one hundred species of bacteria bring disease [illness]'." },
+      18: { part: 2, answer: ["B"], explanation: "Para 6: 'we have a symbiotic relationship [partnership], that can be mutually beneficial or mutually destructive.'" },
+      19: { part: 2, answer: ["H"], explanation: "Para 7: 'our unhealthy, low-fibre diets [poor nutrition]'." },
+      20: { part: 2, answer: ["E"], explanation: "Para 7: 'Our obsession with hygiene [excessive focus on cleanliness]'." },
+      21: { part: 2, answer: ["YES"], explanation: "Para 8: 'excessive use of household detergents and antibacterial products actually destroys the microbes that normally keep the more dangerous germs at bay.'" },
+      22: { part: 2, answer: ["NO"], explanation: "Para 8: 'keeping a dog as a pet gives children early exposure to a diverse range of bacteria, which may help protect them against allergies later.'" },
+      23: { part: 2, answer: ["NOT GIVEN"], explanation: "Para 9 mentions two case studies without commenting on whether there are too many." },
+      24: { part: 2, answer: ["YES"], explanation: "Para 9: 'Among the less appealing case studies... Another is about squid that carry luminescent bacteria...'" },
+      25: { part: 2, answer: ["NOT GIVEN"], explanation: "Para 9 states mosquitoes are being loaded with a bacterium to block dengue fever, without reporting success results yet." },
+      26: { part: 2, answer: ["NO"], explanation: "Para 9: 'In the future, our ability to manipulate microbes means we could construct buildings with useful microbes built into their walls' (future possibility, not yet done)." },
+      27: { part: 3, answer: ["B"], explanation: "Para 1: 'empirical research examining wisdom suggests that it isn't an exceptional trait possessed by a small handful... most of us have the ability'." },
+      28: { part: 3, answer: ["C"], explanation: "Para 2: 'experiential, situational, and cultural factors are even more powerful in shaping wisdom than previously imagined'." },
+      29: { part: 3, answer: ["B"], explanation: "Para 3: 'wisdom is not solely an \"inner quality\" but rather unfolds as a function of situations people happen to be in.'" },
+      30: { part: 3, answer: ["D"], explanation: "Para 5 describes looking at scenarios from a third-party 'observer' perspective as a reliable strategy to support wisdom." },
+      31: { part: 3, answer: ["D"], explanation: "Para 4: 'One is intellectual humility [modesty] or recognition of the limits of our own knowledge'." },
+      32: { part: 3, answer: ["A"], explanation: "Para 4: 'integration of different attitudes and beliefs [opinions which may not be the same as our own]'." },
+      33: { part: 3, answer: ["C"], explanation: "Para 4: 'appreciation of perspectives [a broad view] wider than the issue at hand'." },
+      34: { part: 3, answer: ["F"], explanation: "Para 5: 'adopt a third-person, \"observer\" viewpoint [objectivity]'." },
+      35: { part: 3, answer: ["G"], explanation: "Para 5: 'focus more on interpersonal and moral ideals such as justice [fairness] and impartiality'." },
+      36: { part: 3, answer: ["FALSE"], explanation: "Para 7: 'The students were instructed to imagine...' and 'Participants in the group assigned to...' (assigned, not chosen)." },
+      37: { part: 3, answer: ["NOT GIVEN"], explanation: "Para 8 describes the task instructions for couples, without mentioning whether they knew the study's purpose." },
+      38: { part: 3, answer: ["NOT GIVEN"], explanation: "Para 8 mentions couples were in long-term relationships, but makes no comparison by relationship length." },
+      39: { part: 3, answer: ["TRUE"], explanation: "Paras 7 & 8: Both the 'distant observer' students and 'other's eyes' couples showed significantly more wise reasoning." },
+      40: { part: 3, answer: ["TRUE"], explanation: "Para 10: 'research shows only a small positive relationship between wise thinking and crystallized intelligence'." }
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    let state = {
+      mode: 'full', // 'full' | 'reading' | 'writing'
+      currentStage: 'welcome', // 'welcome' | 'reading' | 'writing' | 'results'
+      readingPart: 1,
+      writingTask: 1,
+      readingAnswers: {},
+      flaggedQuestions: new Set(),
+      highlightsByPart: { 1: null, 2: null, 3: null },
+      writingEssays: { 1: '', 2: '' },
+      timerSeconds: 3600,
+      timerInterval: null,
+      readingCompleted: false,
+      writingCompleted: false
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. ACCESSIBILITY & RESIZER CONTROLS
+    // -----------------------------------------------------------------------
+    function setFontSize(size) {
+      const targets = [
+        document.getElementById('passage-content'),
+        document.getElementById('questions-content'),
+        document.getElementById('writing-left-pane'),
+        document.getElementById('essay-task-1'),
+        document.getElementById('essay-task-2')
+      ];
+      targets.forEach(el => {
+        if (!el) return;
+        el.classList.remove('font-scale-small', 'font-scale-standard', 'font-scale-large');
+        el.classList.add(`font-scale-${size}`);
+      });
+
+      ['small', 'standard', 'large'].forEach(s => {
+        const btn = document.getElementById(`btn-font-${s}`);
+        if (s === size) {
+          btn.classList.add('bg-sky-600', 'text-white', 'font-bold');
+        } else {
+          btn.classList.remove('bg-sky-600', 'text-white', 'font-bold');
+        }
+      });
+    }
+
+    function setTheme(themeName) {
+      document.body.classList.remove('theme-black-on-white', 'theme-white-on-black', 'theme-yellow-on-black');
+      document.body.classList.add(`theme-${themeName}`);
+    }
+
+    // Split-screen resizer
+    (function initResizer() {
+      const resizer = document.getElementById('reading-resizer');
+      const leftPane = document.getElementById('passage-pane');
+      const rightPane = document.getElementById('questions-pane');
+      const container = document.getElementById('reading-split-container');
+      let isResizing = false;
+
+      if (!resizer || !leftPane || !rightPane || !container) return;
+
+      resizer.addEventListener('mousedown', () => {
+        isResizing = true;
+        resizer.classList.add('active');
+        document.body.style.cursor = 'col-resize';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isResizing) return;
+        const rect = container.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const percentage = (offsetX / rect.width) * 100;
+        if (percentage > 25 && percentage < 75) {
+          leftPane.style.width = `${percentage}%`;
+          rightPane.style.width = `${100 - percentage}%`;
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isResizing) {
+          isResizing = false;
+          resizer.classList.remove('active');
+          document.body.style.cursor = '';
+        }
+      });
+    })();
+
+    function setMobileReadingView(pane) {
+      const passagePane = document.getElementById('passage-pane');
+      const questionsPane = document.getElementById('questions-pane');
+      const btnP = document.getElementById('btn-mobile-passage');
+      const btnQ = document.getElementById('btn-mobile-questions');
+
+      if (pane === 'passage') {
+        passagePane.classList.remove('mobile-pane-hidden');
+        questionsPane.classList.add('mobile-pane-hidden');
+        btnP.className = "px-2.5 py-1 text-xs font-bold bg-sky-600 text-white";
+        btnQ.className = "px-2.5 py-1 text-xs font-semibold";
+      } else {
+        passagePane.classList.add('mobile-pane-hidden');
+        questionsPane.classList.remove('mobile-pane-hidden');
+        btnQ.className = "px-2.5 py-1 text-xs font-bold bg-sky-600 text-white";
+        btnP.className = "px-2.5 py-1 text-xs font-semibold";
+      }
+    }
+
+    function openPassageEditor() {
+      const part = state.readingPart;
+      const currentText = READING_DATA[part].paragraphs.join('\n\n');
+      const modalTitle = document.getElementById('modal-title');
+      const modalMessage = document.getElementById('modal-message');
+      const actions = document.getElementById('modal-actions');
+
+      modalTitle.textContent = `Load / Edit Passage ${part}: ${READING_DATA[part].title}`;
+      modalMessage.innerHTML = `
+        <div class="space-y-3 text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs opacity-85">Edit or paste passage text below (separate paragraphs with a blank line):</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-paste-clipboard" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition">
+                1-Click Paste from Clipboard
+              </button>
+              <button type="button" id="btn-restore-default" class="px-2.5 py-1 rounded border border-slate-400/40 hover:bg-slate-500/10 text-xs font-medium transition">
+                Reset Default
+              </button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase opacity-70 mb-1">Passage Title</label>
+            <input type="text" id="custom-passage-title" value="${READING_DATA[part].title.replace(/"/g, '&quot;')}" class="cdi-input w-full rounded-lg px-3 py-1.5 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase opacity-70 mb-1">Passage Body Text</label>
+            <textarea id="custom-passage-input" rows="11" class="cdi-input w-full rounded-lg p-3 text-xs leading-relaxed">${currentText.replace(/</g, '&lt;')}</textarea>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => {
+        const pasteBtn = document.getElementById('btn-paste-clipboard');
+        if (pasteBtn) {
+          pasteBtn.onclick = async () => {
+            const ta = document.getElementById('custom-passage-input');
+            try {
+              if (navigator.clipboard && navigator.clipboard.readText) {
+                const clipText = await navigator.clipboard.readText();
+                if (clipText) {
+                  ta.value = clipText;
+                  return;
+                }
+              }
+            } catch (err) {}
+            ta.focus();
+            ta.select();
+          };
+        }
+
+        const resetBtn = document.getElementById('btn-restore-default');
+        if (resetBtn) {
+          resetBtn.onclick = () => {
+            document.getElementById('custom-passage-title').value = DEFAULT_READING_DATA[part].title;
+            document.getElementById('custom-passage-input').value = DEFAULT_READING_DATA[part].paragraphs.join('\n\n');
+          };
+        }
+      }, 10);
+
+      actions.innerHTML = '';
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = "px-4 py-2 rounded-lg border border-slate-400/40 text-sm font-medium hover:bg-slate-500/10 transition";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.onclick = closeModal;
+      actions.appendChild(cancelBtn);
+
+      const saveBtn = document.createElement('button');
+      saveBtn.className = "px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow transition";
+      saveBtn.textContent = "Save Passage Text";
+      saveBtn.onclick = () => {
+        const newTitle = document.getElementById('custom-passage-title').value.trim();
+        const raw = document.getElementById('custom-passage-input').value.trim();
+        if (raw) {
+          if (newTitle) READING_DATA[part].title = newTitle;
+          READING_DATA[part].paragraphs = raw.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+          state.highlightsByPart[part] = null;
+          try {
+            localStorage.setItem('ielts_t2_custom_passages', JSON.stringify({
+              1: { title: READING_DATA[1].title, paragraphs: READING_DATA[1].paragraphs },
+              2: { title: READING_DATA[2].title, paragraphs: READING_DATA[2].paragraphs },
+              3: { title: READING_DATA[3].title, paragraphs: READING_DATA[3].paragraphs }
+            }));
+          } catch (e) {}
+          switchReadingPart(part);
+        }
+        closeModal();
+      };
+      actions.appendChild(saveBtn);
+
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MODAL DIALOG HELPERS (NO ALERT/CONFIRM USED)
+    // -----------------------------------------------------------------------
+    function showModal(title, message, onConfirm, confirmText = "Confirm", hideCancel = false) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const actions = document.getElementById('modal-actions');
+      actions.innerHTML = '';
+
+      if (!hideCancel) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.className = "px-4 py-2 rounded-lg border border-slate-400/40 text-sm font-medium hover:bg-slate-500/10 transition";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.onclick = closeModal;
+        actions.appendChild(cancelBtn);
+      }
+
+      const okBtn = document.createElement('button');
+      okBtn.className = "px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow transition";
+      okBtn.textContent = confirmText;
+      okBtn.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
+      };
+      actions.appendChild(okBtn);
+
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. EXAM FLOW & COUNTDOWN TIMER
+    // -----------------------------------------------------------------------
+    function startExam(mode) {
+      state.mode = mode;
+      state.readingAnswers = {};
+      state.flaggedQuestions = new Set();
+      state.highlightsByPart = { 1: null, 2: null, 3: null };
+      state.writingEssays = { 1: '', 2: '' };
+      state.readingCompleted = false;
+      state.writingCompleted = false;
+
+      document.getElementById('essay-task-1').value = '';
+      document.getElementById('essay-task-2').value = '';
+      updateWordCount(1);
+      updateWordCount(2);
+
+      document.getElementById('btn-home').classList.remove('hidden');
+
+      if (mode === 'reading' || mode === 'full') {
+        enterReadingModule();
+      } else {
+        enterWritingModule();
+      }
+    }
+
+    function startTimer(seconds, label, onExpire) {
+      clearInterval(state.timerInterval);
+      state.timerSeconds = seconds;
+      const container = document.getElementById('timer-container');
+      const display = document.getElementById('timer-display');
+      document.getElementById('timer-label').textContent = label;
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+
+      const renderTime = () => {
+        const mins = Math.floor(state.timerSeconds / 60);
+        const secs = state.timerSeconds % 60;
+        display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (state.timerSeconds <= 300) {
+          display.classList.remove('text-amber-300');
+          display.classList.add('text-rose-400');
+        } else {
+          display.classList.add('text-amber-300');
+          display.classList.remove('text-rose-400');
+        }
+      };
+
+      renderTime();
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds--;
+        renderTime();
+        if (state.timerSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          onExpire();
+        }
+      }, 1000);
+    }
+
+    function enterReadingModule() {
+      state.currentStage = 'reading';
+      showView('view-reading');
+      document.getElementById('header-subtitle').textContent = "Academic Reading Module • 40 Questions";
+      buildQuestionPalette();
+      switchReadingPart(1);
+      startTimer(60 * 60, "Reading Time:", () => {
+        showModal(
+          "Reading Time Expired",
+          "Your 60-minute Academic Reading time has ended. Your answers have been automatically submitted.",
+          () => completeReadingModule(),
+          "Continue",
+          true
+        );
+      });
+    }
+
+    function confirmSubmitReading() {
+      const answeredCount = Object.keys(state.readingAnswers).filter(k => state.readingAnswers[k] !== '').length;
+      const unanswered = 40 - answeredCount;
+      const msg = unanswered > 0
+        ? `You have answered ${answeredCount} of 40 questions (${unanswered} unanswered). Are you sure you want to submit the Reading test?`
+        : "You have answered all 40 questions. Submit your Reading test now?";
+
+      showModal("Submit Academic Reading?", msg, () => completeReadingModule(), "Submit Reading");
+    }
+
+    function completeReadingModule() {
+      clearInterval(state.timerInterval);
+      state.readingCompleted = true;
+      hideHighlightToolbar();
+
+      if (state.mode === 'full') {
+        showModal(
+          "Reading Submitted — Proceed to Writing",
+          "Your Reading answers have been saved. Next is the 60-minute Academic Writing Module (Task 1 & Task 2).",
+          () => enterWritingModule(),
+          "Start Writing Module",
+          true
+        );
+      } else {
+        showResultsDashboard();
+      }
+    }
+
+    function enterWritingModule() {
+      state.currentStage = 'writing';
+      showView('view-writing');
+      document.getElementById('header-subtitle').textContent = "Academic Writing Module • Tasks 1 & 2";
+      switchWritingTask(1);
+      startTimer(60 * 60, "Writing Time:", () => {
+        showModal(
+          "Writing Time Expired",
+          "Your 60-minute Academic Writing time has ended. Your responses have been submitted for grading.",
+          () => completeWritingModule(),
+          "View Results",
+          true
+        );
+      });
+    }
+
+    function confirmSubmitWriting() {
+      const w1 = countWords(document.getElementById('essay-task-1').value);
+      const w2 = countWords(document.getElementById('essay-task-2').value);
+      showModal(
+        "Finish & Grade Test?",
+        `Task 1 Word Count: ${w1} words (Target: 150+)\nTask 2 Word Count: ${w2} words (Target: 250+)\n\nAre you ready to submit and view your IELTS Band Score report?`,
+        () => completeWritingModule(),
+        "Submit & View Band Score"
+      );
+    }
+
+    function completeWritingModule() {
+      clearInterval(state.timerInterval);
+      state.writingEssays[1] = document.getElementById('essay-task-1').value.trim();
+      state.writingEssays[2] = document.getElementById('essay-task-2').value.trim();
+      state.writingCompleted = true;
+      showResultsDashboard();
+    }
+
+    function confirmReturnHome() {
+      showModal(
+        "Exit Current Session?",
+        "Returning to the start screen will reset your current timer and progress. Do you want to exit?",
+        () => resetEntireTest(),
+        "Exit to Menu"
+      );
+    }
+
+    function resetEntireTest() {
+      clearInterval(state.timerInterval);
+      document.getElementById('timer-container').classList.add('hidden');
+      document.getElementById('timer-container').classList.remove('flex');
+      document.getElementById('btn-home').classList.add('hidden');
+      document.getElementById('header-subtitle').textContent = "Cambridge IELTS 16 • Official Format";
+      showView('view-welcome');
+    }
+
+    function showView(viewId) {
+      ['view-welcome', 'view-reading', 'view-writing', 'view-results'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. READING PASSAGE RENDERING, HIGHLIGHTING & QUESTIONS
+    // -----------------------------------------------------------------------
+    function switchReadingPart(partNum) {
+      // Save existing highlighted HTML before switching
+      const passageEl = document.getElementById('passage-content');
+      if (passageEl && passageEl.innerHTML.trim() !== '' && passageEl.textContent.trim().length > 50) {
+        state.highlightsByPart[state.readingPart] = passageEl.innerHTML;
+      }
+
+      state.readingPart = partNum;
+      const data = READING_DATA[partNum] || DEFAULT_READING_DATA[partNum];
+      const paragraphs = (data.paragraphs && data.paragraphs.length > 0)
+        ? data.paragraphs
+        : DEFAULT_READING_DATA[partNum].paragraphs;
+
+      document.getElementById('reading-part-title').textContent = data.partTitle;
+      document.getElementById('reading-part-instruction').textContent = data.instruction;
+
+      // Update Tab styles
+      [1, 2, 3].forEach(p => {
+        const tab = document.getElementById(`tab-part-${p}`);
+        if (p === partNum) {
+          tab.className = "px-3 py-1.5 rounded text-xs font-bold bg-sky-600 text-white transition";
+        } else {
+          tab.className = "px-3 py-1.5 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition";
+        }
+      });
+
+      // Render Passage (restore highlights if previously made)
+      if (state.highlightsByPart[partNum] && state.highlightsByPart[partNum].trim().length > 50) {
+        passageEl.innerHTML = state.highlightsByPart[partNum];
+      } else {
+        let html = `<div class="border-b border-slate-400/30 pb-3 mb-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${data.title}</h2>
+          ${data.subtitle ? `<p class="italic opacity-80 mt-1 text-sm">${data.subtitle}</p>` : ''}
+        </div>`;
+
+        paragraphs.forEach(p => {
+          html += `<p class="mb-4 text-justify leading-relaxed">${p}</p>`;
+        });
+
+        if (data.footnotes && data.footnotes.length > 0) {
+          html += `<div class="mt-6 pt-3 border-t border-slate-400/30 text-xs opacity-75 space-y-1">
+            ${data.footnotes.map(fn => `<p>${fn}</p>`).join('')}
+          </div>`;
+        }
+        passageEl.innerHTML = html;
+      }
+
+      // Render Right-Pane Questions for the selected part
+      renderReadingQuestions(partNum);
+
+      // Ensure mobile view defaults to showing the Reading Text first
+      setMobileReadingView('passage');
+
+      // Scroll both panes to top
+      const leftPane = document.getElementById('passage-pane');
+      const rightPane = document.getElementById('questions-pane');
+      if (leftPane) leftPane.scrollTop = 0;
+      if (rightPane) rightPane.scrollTop = 0;
+    }
+
+    // Text Highlighting Logic
+    document.getElementById('passage-pane').addEventListener('mouseup', (e) => {
+      const selection = window.getSelection();
+      const toolbar = document.getElementById('highlight-toolbar');
+      if (selection && !selection.isCollapsed && selection.toString().trim().length > 0) {
+        const range = selection.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+        toolbar.style.top = `${Math.max(62, rect.top - 42)}px`;
+        toolbar.style.left = `${Math.min(window.innerWidth - 180, Math.max(12, rect.left))}px`;
+        toolbar.classList.remove('hidden');
+      } else {
+        hideHighlightToolbar();
+      }
+    });
+
+    function hideHighlightToolbar() {
+      document.getElementById('highlight-toolbar').classList.add('hidden');
+    }
+
+    function applyHighlight() {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed) return;
+      try {
+        const range = selection.getRangeAt(0);
+        const span = document.createElement('span');
+        span.className = 'user-highlight';
+        span.title = 'Click to remove highlight';
+        span.onclick = function() {
+          const parent = this.parentNode;
+          while (this.firstChild) parent.insertBefore(this.firstChild, this);
+          parent.removeChild(this);
+        };
+        range.surroundContents(span);
+        selection.removeAllRanges();
+        state.highlightsByPart[state.readingPart] = document.getElementById('passage-content').innerHTML;
+      } catch (err) {
+        // Fallback for multi-paragraph selection
+        document.execCommand('hiliteColor', false, '#fef08a');
+        selection.removeAllRanges();
+      }
+      hideHighlightToolbar();
+    }
+
+    function clearAllHighlights() {
+      state.highlightsByPart[state.readingPart] = null;
+      switchReadingPart(state.readingPart);
+      hideHighlightToolbar();
+    }
+
+    function renderReadingQuestions(partNum) {
+      const container = document.getElementById('questions-content');
+      if (partNum === 1) {
+        container.innerHTML = `
+          <!-- Questions 1-8 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 1–8</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">
+                Do the following statements agree with the information given in Reading Passage 1?<br/>
+                In boxes <strong>1–8</strong> on your answer sheet, choose:
+              </p>
+              <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs cdi-subpane p-2.5 rounded-lg border">
+                <div><strong>TRUE</strong> if the statement agrees with the information</div>
+                <div><strong>FALSE</strong> if the statement contradicts the information</div>
+                <div><strong>NOT GIVEN</strong> if there is no information on this</div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              ${[
+                [1, "Most geoglyphs in England are located in a particular area of the country."],
+                [2, "There are more geoglyphs in the shape of a horse than any other creature."],
+                [3, "A recent dating of the Uffington White Horse indicates that people were mistaken about its age."],
+                [4, "Historians have come to an agreement about the origins of the Long Man of Wilmington."],
+                [5, "Geoglyphs were created by people placing white chalk on the hillside."],
+                [6, "Many geoglyphs in England are no longer visible."],
+                [7, "The shape of some geoglyphs has been altered over time."],
+                [8, "The fame of the Uffington White Horse is due to its size."]
+              ].map(([q, text]) => renderRadioQuestion(q, text, ["TRUE", "FALSE", "NOT GIVEN"])).join('')}
+            </div>
+          </div>
+
+          <!-- Questions 9-13 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 9–13</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">
+                Complete the notes below.<br/>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.
+              </p>
+            </div>
+            <div class="cdi-subpane rounded-xl border p-5 space-y-4 leading-relaxed">
+              <h4 class="font-extrabold text-center text-base underline">The Uffington White Horse</h4>
+
+              <div>
+                <p class="font-bold">The location of the Uffington White Horse:</p>
+                <ul class="list-disc pl-5 space-y-2 mt-1">
+                  <li>a distance of 2.5 km from Uffington village</li>
+                  <li>near an ancient road known as the ${renderTextInput(9)}</li>
+                  <li>close to an ancient cemetery that has a number of burial mounds</li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="font-bold">Dating the Uffington White Horse:</p>
+                <ul class="list-disc pl-5 space-y-2 mt-1">
+                  <li>first reference to White Horse Hill appears in ${renderTextInput(10)} from the 1070s</li>
+                  <li>horses shown on coins from the period 100 BCE – 1 BCE are similar in appearance</li>
+                  <li>according to analysis of the surrounding ${renderTextInput(11)}, the Horse is Late Bronze Age / Early Iron Age</li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="font-bold">Possible reasons for creation of the Uffington White Horse:</p>
+                <ul class="list-disc pl-5 space-y-2 mt-1">
+                  <li>an emblem to indicate land ownership</li>
+                  <li>formed part of an ancient ritual</li>
+                  <li>was a representation of goddess Epona – associated with protection of horses and ${renderTextInput(12)}</li>
+                  <li>was a representation of a Welsh goddess called ${renderTextInput(13)}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (partNum === 2) {
+        container.innerHTML = `
+          <!-- Questions 14-16 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 14–16</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">Choose the correct letter, <strong>A, B, C or D</strong>.</p>
+            </div>
+            <div class="space-y-5">
+              ${renderMCQQuestion(14, "What point does the writer make about microbes in the first paragraph?", [
+                ["A", "They adapt quickly to their environment."],
+                ["B", "The risk they pose has been exaggerated."],
+                ["C", "They are more plentiful in animal life than plant life."],
+                ["D", "They will continue to exist for longer than the human race."]
+              ])}
+              ${renderMCQQuestion(15, "In the second paragraph, the writer is impressed by the fact that", [
+                ["A", "each species tends to have vastly different microbes."],
+                ["B", "some parts of the body contain relatively few microbes."],
+                ["C", "the average individual has more microbial cells than human ones."],
+                ["D", "scientists have limited understanding of how microbial cells behave."]
+              ])}
+              ${renderMCQQuestion(16, "What is the writer doing in the fifth paragraph?", [
+                ["A", "explaining how a discovery was made"],
+                ["B", "comparing scientists' theories about microbes"],
+                ["C", "describing confusion among scientists"],
+                ["D", "giving details of how microbes cause disease"]
+              ])}
+            </div>
+          </div>
+
+          <!-- Questions 17-20 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 17–20</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">
+                Complete the summary using the list of words, <strong>A–H</strong>, below.
+              </p>
+            </div>
+
+            <!-- Word Box A-H -->
+            <div class="cdi-subpane rounded-lg border p-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-medium">
+              <div><strong>A</strong> solution</div>
+              <div><strong>B</strong> partnership</div>
+              <div><strong>C</strong> destruction</div>
+              <div><strong>D</strong> exaggeration</div>
+              <div><strong>E</strong> cleanliness</div>
+              <div><strong>F</strong> regulations</div>
+              <div><strong>G</strong> illness</div>
+              <div><strong>H</strong> nutrition</div>
+            </div>
+
+            <div class="cdi-subpane rounded-xl border p-5 space-y-3 leading-loose">
+              <h4 class="font-extrabold text-center text-base">We should be more tolerant of microbes</h4>
+              <p>
+                Yong's book argues that we should be more tolerant of microbes. Many have a beneficial effect, and only a relatively small number lead to
+                ${renderWordSelect(17, ["A","B","C","D","E","F","G","H"], {A:"solution",B:"partnership",C:"destruction",D:"exaggeration",E:"cleanliness",F:"regulations",G:"illness",H:"nutrition"})}.
+                And although it is misleading to think of microbes as 'friendly', we should also stop thinking of them as the enemy. In fact, we should accept that our relationship with microbes is one based on
+                ${renderWordSelect(18, ["A","B","C","D","E","F","G","H"], {A:"solution",B:"partnership",C:"destruction",D:"exaggeration",E:"cleanliness",F:"regulations",G:"illness",H:"nutrition"})}.
+              </p>
+              <p>
+                New research shows that microbes have numerous benefits for humans. Amongst other things, they aid digestion, remove poisons, produce vitamins and may even help reduce obesity. However, there is a growing problem. Our poor
+                ${renderWordSelect(19, ["A","B","C","D","E","F","G","H"], {A:"solution",B:"partnership",C:"destruction",D:"exaggeration",E:"cleanliness",F:"regulations",G:"illness",H:"nutrition"})},
+                our overuse of antibiotics, and our excessive focus on
+                ${renderWordSelect(20, ["A","B","C","D","E","F","G","H"], {A:"solution",B:"partnership",C:"destruction",D:"exaggeration",E:"cleanliness",F:"regulations",G:"illness",H:"nutrition"})}
+                are upsetting the bacterial balance and may be contributing to the huge increase in allergies and immune system problems.
+              </p>
+            </div>
+          </div>
+
+          <!-- Questions 21-26 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 21–26</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">
+                Do the following statements agree with the claims of the writer in Reading Passage 2?
+              </p>
+              <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs cdi-subpane p-2.5 rounded-lg border">
+                <div><strong>YES</strong> if the statement agrees with the claims of the writer</div>
+                <div><strong>NO</strong> if the statement contradicts the claims of the writer</div>
+                <div><strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              ${[
+                [21, "It is possible that using antibacterial products in the home fails to have the desired effect."],
+                [22, "It is a good idea to ensure that children come into contact with as few bacteria as possible."],
+                [23, "Yong's book contains more case studies than are necessary."],
+                [24, "The case study about bacteria that prevent squid from being attacked may have limited appeal."],
+                [25, "Efforts to control dengue fever have been surprisingly successful."],
+                [26, "Microbes that reduce the risk of infection have already been put inside the walls of some hospital wards."]
+              ].map(([q, text]) => renderRadioQuestion(q, text, ["YES", "NO", "NOT GIVEN"])).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <!-- Questions 27-30 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 27–30</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">Choose the correct letter, <strong>A, B, C or D</strong>.</p>
+            </div>
+            <div class="space-y-5">
+              ${renderMCQQuestion(27, "What point does the writer make in the first paragraph?", [
+                ["A", "Wisdom appears to be unique to the human race."],
+                ["B", "A basic assumption about wisdom may be wrong."],
+                ["C", "Concepts of wisdom may depend on the society we belong to."],
+                ["D", "There is still much to be discovered about the nature of wisdom."]
+              ])}
+              ${renderMCQQuestion(28, "What does Igor Grossmann suggest about the ability to make wise decisions?", [
+                ["A", "It can vary greatly from one person to another."],
+                ["B", "Earlier research into it was based on unreliable data."],
+                ["C", "The importance of certain influences on it was underestimated."],
+                ["D", "Various branches of psychology define it according to their own criteria."]
+              ])}
+              ${renderMCQQuestion(29, "According to the third paragraph, Grossmann claims that the level of wisdom an individual shows", [
+                ["A", "can be greater than they think it is."],
+                ["B", "will be different in different circumstances."],
+                ["C", "may be determined by particular aspects of their personality."],
+                ["D", "should develop over time as a result of their life experiences."]
+              ])}
+              ${renderMCQQuestion(30, "What is described in the fifth paragraph?", [
+                ["A", "a difficulty encountered when attempting to reason wisely"],
+                ["B", "an example of the type of person who is likely to reason wisely"],
+                ["C", "a controversial view about the benefits of reasoning wisely"],
+                ["D", "a recommended strategy that can help people to reason wisely"]
+              ])}
+            </div>
+          </div>
+
+          <!-- Questions 31-35 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 31–35</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">
+                Complete the summary using the list of words, <strong>A–J</strong>, below.
+              </p>
+            </div>
+
+            <!-- Word Box A-J -->
+            <div class="cdi-subpane rounded-lg border p-3.5 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-medium">
+              <div><strong>A</strong> opinions</div>
+              <div><strong>B</strong> confidence</div>
+              <div><strong>C</strong> view</div>
+              <div><strong>D</strong> modesty</div>
+              <div><strong>E</strong> problems</div>
+              <div><strong>F</strong> objectivity</div>
+              <div><strong>G</strong> fairness</div>
+              <div><strong>H</strong> experiences</div>
+              <div><strong>I</strong> range</div>
+              <div><strong>J</strong> reasons</div>
+            </div>
+
+            <div class="cdi-subpane rounded-xl border p-5 space-y-3 leading-loose">
+              <h4 class="font-extrabold text-center text-base">The characteristics of wise reasoning</h4>
+              <p>
+                Igor Grossmann and colleagues have established four characteristics which enable us to make wise decisions. It is important to have a certain degree of
+                ${renderWordSelect(31, ["A","B","C","D","E","F","G","H","I","J"], {A:"opinions",B:"confidence",C:"view",D:"modesty",E:"problems",F:"objectivity",G:"fairness",H:"experiences",I:"range",J:"reasons"})}
+                regarding the extent of our knowledge, and to take into account
+                ${renderWordSelect(32, ["A","B","C","D","E","F","G","H","I","J"], {A:"opinions",B:"confidence",C:"view",D:"modesty",E:"problems",F:"objectivity",G:"fairness",H:"experiences",I:"range",J:"reasons"})}
+                which may not be the same as our own. We should also be able to take a broad
+                ${renderWordSelect(33, ["A","B","C","D","E","F","G","H","I","J"], {A:"opinions",B:"confidence",C:"view",D:"modesty",E:"problems",F:"objectivity",G:"fairness",H:"experiences",I:"range",J:"reasons"})}
+                of any situation. Another key characteristic is being aware of the likelihood of alterations in the way that people relate to each other.
+              </p>
+              <p>
+                Grossmann also believes that it is better to regard scenarios with
+                ${renderWordSelect(34, ["A","B","C","D","E","F","G","H","I","J"], {A:"opinions",B:"confidence",C:"view",D:"modesty",E:"problems",F:"objectivity",G:"fairness",H:"experiences",I:"range",J:"reasons"})}.
+                By avoiding the first-person perspective, we focus more on
+                ${renderWordSelect(35, ["A","B","C","D","E","F","G","H","I","J"], {A:"opinions",B:"confidence",C:"view",D:"modesty",E:"problems",F:"objectivity",G:"fairness",H:"experiences",I:"range",J:"reasons"})}
+                and on other moral ideals, which in turn leads to wiser decision-making.
+              </p>
+            </div>
+          </div>
+
+          <!-- Questions 36-40 -->
+          <div class="cdi-card rounded-xl border p-5 space-y-4 shadow-xs">
+            <div class="border-b border-slate-400/30 pb-3">
+              <h3 class="font-bold text-base">Questions 36–40</h3>
+              <p class="text-xs sm:text-sm opacity-85 mt-1">
+                Do the following statements agree with the information given in Reading Passage 3?
+              </p>
+              <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs cdi-subpane p-2.5 rounded-lg border">
+                <div><strong>TRUE</strong> if the statement agrees with the information</div>
+                <div><strong>FALSE</strong> if the statement contradicts the information</div>
+                <div><strong>NOT GIVEN</strong> if there is no information on this</div>
+              </div>
+            </div>
+            <div class="space-y-4">
+              ${[
+                [36, "Students participating in the job prospects experiment could choose one of two perspectives to take."],
+                [37, "Participants in the couples experiment were aware that they were taking part in a study about wise reasoning."],
+                [38, "In the couples experiments, the length of the couples' relationships had an impact on the results."],
+                [39, "In both experiments, the participants who looked at the situation from a more detached viewpoint tended to make wiser decisions."],
+                [40, "Grossmann believes that a person's wisdom is determined by their intelligence to only a very limited extent."]
+              ].map(([q, text]) => renderRadioQuestion(q, text, ["TRUE", "FALSE", "NOT GIVEN"])).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderFlagButton(qNum) {
+      const flagged = state.flaggedQuestions.has(qNum);
+      return `
+        <button type="button" onclick="toggleFlagQuestion(${qNum})" title="Flag for review"
+          class="ml-auto text-xs px-2 py-0.5 rounded border transition flex items-center gap-1 ${flagged ? 'bg-amber-400 text-slate-900 border-amber-500 font-bold' : 'border-slate-400/40 opacity-70 hover:opacity-100'}">
+          <span>${flagged ? '★ Flagged' : '☆ Review'}</span>
+        </button>
+      `;
+    }
+
+    function renderRadioQuestion(qNum, statement, options) {
+      const saved = state.readingAnswers[qNum] || '';
+      return `
+        <div id="q-block-${qNum}" class="p-3.5 rounded-lg border border-slate-400/30 cdi-subpane space-y-2.5">
+          <div class="flex items-start gap-2.5">
+            <span class="bg-sky-600 text-white font-bold text-xs w-6 h-6 rounded flex items-center justify-center shrink-0 mt-0.5">${qNum}</span>
+            <p class="font-medium flex-1">${statement}</p>
+            ${renderFlagButton(qNum)}
+          </div>
+          <div class="flex flex-wrap gap-2 pl-8">
+            ${options.map(opt => `
+              <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${saved === opt ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-400/40 hover:border-sky-500'}">
+                <input type="radio" name="q_${qNum}" value="${opt}" ${saved === opt ? 'checked' : ''}
+                  onchange="recordReadingAnswer(${qNum}, '${opt}')" class="sr-only" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMCQQuestion(qNum, prompt, choices) {
+      const saved = state.readingAnswers[qNum] || '';
+      return `
+        <div id="q-block-${qNum}" class="p-4 rounded-lg border border-slate-400/30 cdi-subpane space-y-3">
+          <div class="flex items-start gap-2.5">
+            <span class="bg-sky-600 text-white font-bold text-xs w-6 h-6 rounded flex items-center justify-center shrink-0 mt-0.5">${qNum}</span>
+            <p class="font-semibold flex-1">${prompt}</p>
+            ${renderFlagButton(qNum)}
+          </div>
+          <div class="space-y-2 pl-8">
+            ${choices.map(([letter, text]) => `
+              <label class="cursor-pointer flex items-start gap-2.5 p-2.5 rounded-lg border text-xs sm:text-sm transition ${saved === letter ? 'bg-sky-600/15 border-sky-600 font-semibold' : 'border-slate-400/30 hover:border-sky-500'}">
+                <input type="radio" name="q_${qNum}" value="${letter}" ${saved === letter ? 'checked' : ''}
+                  onchange="recordReadingAnswer(${qNum}, '${letter}')" class="mt-0.5 accent-sky-600" />
+                <span><strong>${letter}</strong> &nbsp;${text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTextInput(qNum) {
+      const saved = state.readingAnswers[qNum] || '';
+      return `
+        <span id="q-block-${qNum}" class="inline-flex items-center gap-1 my-0.5">
+          <span class="bg-sky-600 text-white font-bold text-[11px] px-1.5 py-0.5 rounded">${qNum}</span>
+          <input type="text" value="${saved.replace(/"/g, '&quot;')}"
+            oninput="recordReadingAnswer(${qNum}, this.value)"
+            placeholder="One word..."
+            class="cdi-input rounded px-2.5 py-1 text-sm font-semibold w-36 sm:w-44" />
+        </span>
+      `;
+    }
+
+    function renderWordSelect(qNum, letters, map) {
+      const saved = state.readingAnswers[qNum] || '';
+      return `
+        <span id="q-block-${qNum}" class="inline-flex items-center gap-1 my-0.5">
+          <span class="bg-sky-600 text-white font-bold text-[11px] px-1.5 py-0.5 rounded">${qNum}</span>
+          <select onchange="recordReadingAnswer(${qNum}, this.value)" class="cdi-input rounded px-2 py-1 text-xs sm:text-sm font-bold cursor-pointer">
+            <option value="">-- Select --</option>
+            ${letters.map(l => `<option value="${l}" ${saved === l ? 'selected' : ''}>${l} (${map[l]})</option>`).join('')}
+          </select>
+        </span>
+      `;
+    }
+
+    function recordReadingAnswer(qNum, value) {
+      const cleaned = value.trim();
+      if (cleaned === '') {
+        delete state.readingAnswers[qNum];
+      } else {
+        state.readingAnswers[qNum] = cleaned;
+      }
+      // Refresh radio/MCQ visual highlight without losing focus on text inputs
+      if (qNum <= 8 || (qNum >= 14 && qNum <= 16) || (qNum >= 21 && qNum <= 30) || qNum >= 36) {
+        renderReadingQuestions(state.readingPart);
+      }
+      updateQuestionPalette();
+    }
+
+    function toggleFlagQuestion(qNum) {
+      if (state.flaggedQuestions.has(qNum)) {
+        state.flaggedQuestions.delete(qNum);
+      } else {
+        state.flaggedQuestions.add(qNum);
+      }
+      renderReadingQuestions(state.readingPart);
+      updateQuestionPalette();
+    }
+
+    function buildQuestionPalette() {
+      const palette = document.getElementById('question-palette');
+      let html = '';
+      for (let i = 1; i <= 40; i++) {
+        html += `<button id="pal-btn-${i}" onclick="jumpToQuestion(${i})"
+          class="w-6 h-6 sm:w-7 sm:h-7 rounded text-[11px] font-bold border border-slate-600 bg-slate-800 text-slate-300 hover:border-sky-400 transition flex items-center justify-center">
+          ${i}
+        </button>`;
+      }
+      palette.innerHTML = html;
+      updateQuestionPalette();
+    }
+
+    function updateQuestionPalette() {
+      let answeredTotal = 0;
+      for (let i = 1; i <= 40; i++) {
+        const btn = document.getElementById(`pal-btn-${i}`);
+        if (!btn) continue;
+        const isAnswered = state.readingAnswers[i] && state.readingAnswers[i].trim() !== '';
+        const isFlagged = state.flaggedQuestions.has(i);
+        if (isAnswered) answeredTotal++;
+
+        btn.className = "w-6 h-6 sm:w-7 sm:h-7 rounded text-[11px] font-bold transition flex items-center justify-center ";
+        if (isFlagged) {
+          btn.className += "rounded-full ring-2 ring-amber-400 ";
+        }
+        if (isAnswered) {
+          btn.className += "bg-sky-500 text-white border border-sky-400";
+        } else {
+          btn.className += "bg-slate-800 text-slate-300 border border-slate-600 hover:border-sky-400";
+        }
+      }
+      const counter = document.getElementById('answered-counter');
+      if (counter) counter.textContent = `${answeredTotal}/40 Answered`;
+    }
+
+    function jumpToQuestion(qNum) {
+      const targetPart = qNum <= 13 ? 1 : qNum <= 26 ? 2 : 3;
+      if (state.readingPart !== targetPart) {
+        switchReadingPart(targetPart);
+      }
+      setTimeout(() => {
+        const el = document.getElementById(`q-block-${qNum}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. WRITING MODULE LOGIC (WORD COUNT, TASK SWITCH, CLIPBOARD)
+    // -----------------------------------------------------------------------
+    function switchWritingTask(taskNum) {
+      state.writingTask = taskNum;
+      const p1 = document.getElementById('writing-prompt-1');
+      const p2 = document.getElementById('writing-prompt-2');
+      const e1 = document.getElementById('essay-task-1');
+      const e2 = document.getElementById('essay-task-2');
+      const t1 = document.getElementById('tab-writing-1');
+      const t2 = document.getElementById('tab-writing-2');
+
+      if (taskNum === 1) {
+        p1.classList.remove('hidden');
+        p2.classList.add('hidden');
+        e1.classList.remove('hidden');
+        e2.classList.add('hidden');
+        t1.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white transition flex items-center gap-2";
+        t2.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-2";
+        document.getElementById('writing-task-header').textContent = "Academic Writing Task 1";
+        document.getElementById('writing-time-advice').textContent = "You should spend about 20 minutes on this task. Write at least 150 words.";
+        document.getElementById('writing-target-badge').textContent = "Target: 150+ words";
+        updateWordCount(1);
+      } else {
+        p1.classList.add('hidden');
+        p2.classList.remove('hidden');
+        e1.classList.add('hidden');
+        e2.classList.remove('hidden');
+        t2.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 text-white transition flex items-center gap-2";
+        t1.className = "px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-2";
+        document.getElementById('writing-task-header').textContent = "Academic Writing Task 2";
+        document.getElementById('writing-time-advice').textContent = "You should spend about 40 minutes on this task. Write at least 250 words.";
+        document.getElementById('writing-target-badge').textContent = "Target: 250+ words";
+        updateWordCount(2);
+      }
+    }
+
+    function countWords(str) {
+      const trimmed = str.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function updateWordCount(taskNum) {
+      const textarea = document.getElementById(`essay-task-${taskNum}`);
+      const words = countWords(textarea.value);
+      state.writingEssays[taskNum] = textarea.value;
+
+      document.getElementById(`badge-w${taskNum}-words`).textContent = `${words}w`;
+
+      if (state.writingTask === taskNum) {
+        const minTarget = taskNum === 1 ? 150 : 250;
+        document.getElementById('current-word-count').textContent = words;
+        const statusEl = document.getElementById('word-count-status');
+        if (words >= minTarget) {
+          statusEl.textContent = `(Minimum ${minTarget} words reached ✓)`;
+          statusEl.className = "ml-2 text-xs font-semibold text-emerald-600";
+        } else {
+          statusEl.textContent = `(${minTarget - words} more words needed for minimum ${minTarget})`;
+          statusEl.className = "ml-2 text-xs font-normal opacity-75";
+        }
+      }
+    }
+
+    let internalClipboard = "";
+    function editorAction(action) {
+      const textarea = document.getElementById(`essay-task-${state.writingTask}`);
+      const msgEl = document.getElementById('editor-clipboard-msg');
+      textarea.focus();
+
+      if (action === 'copy' || action === 'cut') {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        if (start !== end) {
+          internalClipboard = textarea.value.substring(start, end);
+          try { document.execCommand('copy'); } catch (e) {}
+          if (action === 'cut') {
+            textarea.value = textarea.value.substring(0, start) + textarea.value.substring(end);
+            textarea.selectionStart = textarea.selectionEnd = start;
+            updateWordCount(state.writingTask);
+          }
+          msgEl.textContent = action === 'cut' ? "Cut to clipboard" : "Copied to clipboard";
+          msgEl.classList.remove('opacity-0');
+          setTimeout(() => msgEl.classList.add('opacity-0'), 1800);
+        }
+      } else if (action === 'paste') {
+        if (internalClipboard) {
+          const start = textarea.selectionStart;
+          const end = textarea.selectionEnd;
+          textarea.value = textarea.value.substring(0, start) + internalClipboard + textarea.value.substring(end);
+          textarea.selectionStart = textarea.selectionEnd = start + internalClipboard.length;
+          updateWordCount(state.writingTask);
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. OFFICIAL BAND SCORING & WRITING RUBRIC EVALUATION ENGINE
+    // -----------------------------------------------------------------------
+    function getReadingBand(raw) {
+      if (raw >= 39) return 9.0;
+      if (raw >= 37) return 8.5;
+      if (raw >= 35) return 8.0;
+      if (raw >= 33) return 7.5;
+      if (raw >= 30) return 7.0;
+      if (raw >= 27) return 6.5;
+      if (raw >= 23) return 6.0;
+      if (raw >= 19) return 5.5;
+      if (raw >= 15) return 5.0;
+      if (raw >= 13) return 4.5;
+      if (raw >= 10) return 4.0;
+      if (raw >= 8)  return 3.5;
+      if (raw >= 6)  return 3.0;
+      if (raw >= 4)  return 2.5;
+      if (raw >= 2)  return 2.0;
+      return 1.0;
+    }
+
+    function getBandDescriptor(band) {
+      if (band >= 8.5) return "Expert / Very Good User (CEFR C2)";
+      if (band >= 7.5) return "Very Good User (CEFR C1+)";
+      if (band >= 7.0) return "Good User (CEFR C1)";
+      if (band >= 6.0) return "Competent User (CEFR B2)";
+      if (band >= 5.0) return "Modest User (CEFR B1)";
+      if (band >= 4.0) return "Limited User (CEFR A2)";
+      return "Extremely Limited / Intermittent User";
+    }
+
+    function evaluateWritingHeuristic(taskNum, text) {
+      const cleaned = text.trim();
+      const words = countWords(cleaned);
+      const minWords = taskNum === 1 ? 150 : 250;
+
+      if (words === 0) {
+        return {
+          band: 0.0,
+          criteria: { ta: 0.0, cc: 0.0, lr: 0.0, gra: 0.0 },
+          strengths: ["No text was submitted for this task."],
+          improvements: [`Write at least ${minWords} words addressing all parts of the prompt.`]
+        };
+      }
+
+      const lower = cleaned.toLowerCase();
+      const sentences = cleaned.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 0);
+      const paragraphs = cleaned.split(/\n+/).map(p => p.trim()).filter(p => p.length > 0);
+      const wordTokens = lower.match(/\b[a-z]+\b/g) || [];
+      const uniqueWords = new Set(wordTokens);
+      const ttr = wordTokens.length > 0 ? uniqueWords.size / wordTokens.length : 0;
+      const avgSentenceLen = sentences.length > 0 ? wordTokens.length / sentences.length : 0;
+
+      // 1. Task Achievement / Response
+      let ta = 5.5;
+      if (words >= minWords) ta += 1.0;
+      else if (words >= minWords * 0.75) ta += 0.25;
+      else ta -= 1.5;
+
+      const taskKeywords = taskNum === 1
+        ? ['sugar', 'cane', 'harvest', 'crush', 'juice', 'purif', 'limestone', 'filter', 'evaporat', 'syrup', 'centrifuge', 'crystal', 'dry', 'cool', 'stage', 'step', 'process', 'overall']
+        : ['advertis', 'business', 'product', 'new', 'innovat', 'consum', 'market', 'develop', 'positive', 'negative', 'advantage', 'disadvantage', 'example', 'reason'];
+
+      const matchedKw = taskKeywords.filter(kw => lower.includes(kw)).length;
+      if (matchedKw >= 7) ta += 1.0;
+      else if (matchedKw >= 4) ta += 0.5;
+      else ta -= 0.5;
+
+      // 2. Coherence and Cohesion
+      let cc = 5.5;
+      if (paragraphs.length >= 3 && paragraphs.length <= 6) cc += 0.75;
+      else if (paragraphs.length === 1) cc -= 1.0;
+
+      const linkers = ['first', 'second', 'third', 'subsequently', 'following', 'finally', 'however', 'moreover', 'furthermore', 'consequently', 'therefore', 'overall', 'in conclusion', 'on the other hand', 'for example', 'for instance', 'in addition'];
+      const linkerHits = linkers.filter(l => lower.includes(l)).length;
+      if (linkerHits >= 4) cc += 0.75;
+      else if (linkerHits >= 2) cc += 0.25;
+
+      // 3. Lexical Resource
+      let lr = 5.5;
+      const longWords = wordTokens.filter(w => w.length >= 7).length;
+      const longRatio = wordTokens.length > 0 ? longWords / wordTokens.length : 0;
+      if (ttr > 0.52 && longRatio > 0.20) lr += 1.25;
+      else if (ttr > 0.45 && longRatio > 0.14) lr += 0.75;
+      else if (words < 80) lr -= 1.0;
+
+      // 4. Grammatical Range and Accuracy
+      let gra = 5.5;
+      const complexMarkers = ['which', 'that', 'whereby', 'although', 'whereas', 'while', 'because', 'since', 'if', 'when', 'once', 'before', 'after'];
+      const complexCount = complexMarkers.filter(m => lower.includes(` ${m} `)).length;
+      if (avgSentenceLen >= 14 && avgSentenceLen <= 26 && complexCount >= 3) gra += 1.0;
+      else if (complexCount >= 2) gra += 0.5;
+      else if (avgSentenceLen < 9) gra -= 0.75;
+
+      const roundHalf = (n) => Math.min(8.5, Math.max(2.0, Math.round(n * 2) / 2));
+      ta = roundHalf(ta);
+      cc = roundHalf(cc);
+      lr = roundHalf(lr);
+      gra = roundHalf(gra);
+
+      const overallTask = roundHalf((ta + cc + lr + gra) / 4);
+
+      const strengths = [];
+      const improvements = [];
+
+      if (words >= minWords) {
+        strengths.push(`Meets the minimum word count requirement (${words} words vs. ${minWords} required).`);
+      } else {
+        improvements.push(`Under-length penalty risk: You wrote ${words} words, which is below the ${minWords}-word minimum.`);
+      }
+
+      if (matchedKw >= 5) {
+        strengths.push(taskNum === 1
+          ? "Covers key manufacturing stages from sugar cane cultivation through crushing, purification, evaporation, and drying."
+          : "Directly addresses both parts of the prompt regarding why businesses emphasise novelty and whether this is positive or negative.");
+      } else {
+        improvements.push(taskNum === 1
+          ? "Ensure all 7 stages in the diagram are described sequentially and include a clear overview paragraph."
+          : "Ensure both questions ('Why is this?' and 'Positive or negative development?') are answered equally with clear examples.");
+      }
+
+      if (paragraphs.length >= 3) {
+        strengths.push(`Logical paragraph organization (${paragraphs.length} paragraphs) with clear progression.`);
+      } else {
+        improvements.push("Organize your writing into 4 clear paragraphs (Introduction, Overview/Body 1, Body 2, Conclusion).");
+      }
+
+      if (linkerHits >= 3) {
+        strengths.push("Good use of cohesive devices and sequencing markers to connect ideas smoothly.");
+      } else {
+        improvements.push("Use a wider range of linking phrases (e.g., Subsequently, Consequently, On the other hand, Overall).");
+      }
+
+      if (taskNum === 1 && !lower.includes('overall')) {
+        improvements.push("Include an explicit 'Overall' summary sentence highlighting the main stages without specific data.");
+      }
+
+      return {
+        band: overallTask,
+        criteria: { ta, cc, lr, gra },
+        strengths,
+        improvements
+      };
+    }
+
+    function showResultsDashboard() {
+      state.currentStage = 'results';
+      document.getElementById('timer-container').classList.add('hidden');
+      document.getElementById('timer-container').classList.remove('flex');
+      document.getElementById('header-subtitle').textContent = "Test Completed • Band Score & Feedback Report";
+      showView('view-results');
+
+      const name = document.getElementById('candidate-name').value.trim() || "Candidate";
+      const cid = document.getElementById('candidate-id').value.trim() || "002026";
+      document.getElementById('res-candidate-name').textContent = name;
+      document.getElementById('res-candidate-id').textContent = cid;
+      document.getElementById('res-date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      // 1. Grade Reading
+      let totalCorrect = 0;
+      let p1Correct = 0, p2Correct = 0, p3Correct = 0;
+      const tbody = document.getElementById('reading-breakdown-tbody');
+      tbody.innerHTML = '';
+
+      for (let q = 1; q <= 40; q++) {
+        const keyObj = ANSWER_KEY[q];
+        const rawUser = (state.readingAnswers[q] || '').trim();
+        const normalizedUser = rawUser.toUpperCase();
+        const isCorrect = keyObj.answer.includes(normalizedUser);
+
+        if (isCorrect) {
+          totalCorrect++;
+          if (keyObj.part === 1) p1Correct++;
+          if (keyObj.part === 2) p2Correct++;
+          if (keyObj.part === 3) p3Correct++;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = isCorrect ? "bg-emerald-500/5" : "bg-rose-500/5";
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-mono font-bold">${q}</td>
+          <td class="py-2.5 px-3 font-semibold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${rawUser || '<span class="opacity-40 italic">No answer</span>'}</td>
+          <td class="py-2.5 px-3 font-bold">${keyObj.answer.join(' / ')}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isCorrect ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/20 text-rose-700 dark:text-rose-300'}">
+              ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
+            </span>
+          </td>
+          <td class="py-2.5 px-3 text-xs opacity-85">${keyObj.explanation}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      const readingBand = getReadingBand(totalCorrect);
+      document.getElementById('res-reading-raw').textContent = `${totalCorrect} / 40`;
+      document.getElementById('res-reading-band').textContent = state.readingCompleted ? readingBand.toFixed(1) : "N/A";
+      document.getElementById('res-reading-cefr').textContent = state.readingCompleted ? getBandDescriptor(readingBand) : "Module not attempted";
+      document.getElementById('res-reading-advice').textContent = state.readingCompleted
+        ? (totalCorrect >= 26
+            ? "Cambridge Benchmark: You are likely to get an acceptable score under examination conditions."
+            : totalCorrect >= 18
+              ? "Cambridge Benchmark: You may get an acceptable score, though additional practice is recommended."
+              : "Cambridge Benchmark: Spend more time building reading speed and vocabulary before taking the exam.")
+        : "Select 'Reading Test Only' or 'Full Exam' to evaluate Reading.";
+
+      document.getElementById('res-correct-count').textContent = `${totalCorrect} Correct`;
+      document.getElementById('res-incorrect-count').textContent = `${40 - totalCorrect} Incorrect`;
+      document.getElementById('p1-score-badge').textContent = `${p1Correct}/13`;
+      document.getElementById('p2-score-badge').textContent = `${p2Correct}/13`;
+      document.getElementById('p3-score-badge').textContent = `${p3Correct}/14`;
+
+      // 2. Grade Writing
+      const eval1 = evaluateWritingHeuristic(1, state.writingEssays[1]);
+      const eval2 = evaluateWritingHeuristic(2, state.writingEssays[2]);
+      const weightedWriting = Math.round(((eval1.band + eval2.band * 2) / 3) * 2) / 2;
+
+      document.getElementById('res-writing-band').textContent = state.writingCompleted ? weightedWriting.toFixed(1) : "N/A";
+      document.getElementById('res-writing-subbands').textContent = state.writingCompleted
+        ? `T1: ${eval1.band.toFixed(1)} | T2: ${eval2.band.toFixed(1)}`
+        : "Not attempted";
+      document.getElementById('res-writing-advice').textContent = state.writingCompleted
+        ? "Task 2 carries twice the weight of Task 1 in the official IELTS Writing band calculation."
+        : "Select 'Writing Test Only' or 'Full Exam' to evaluate Writing.";
+
+      // Combined Overall
+      if (state.readingCompleted && state.writingCompleted) {
+        const avg = Math.round(((readingBand + weightedWriting) / 2) * 2) / 2;
+        document.getElementById('res-overall-band').textContent = avg.toFixed(1);
+        document.getElementById('res-overall-descriptor').textContent = getBandDescriptor(avg);
+      } else if (state.readingCompleted) {
+        document.getElementById('res-overall-band').textContent = readingBand.toFixed(1);
+        document.getElementById('res-overall-descriptor').textContent = "Reading Module Only";
+      } else {
+        document.getElementById('res-overall-band').textContent = weightedWriting.toFixed(1);
+        document.getElementById('res-overall-descriptor').textContent = "Writing Module Only";
+      }
+
+      // Render Writing Feedback Cards
+      const fbContainer = document.getElementById('writing-feedback-container');
+      fbContainer.innerHTML = [
+        { num: 1, title: "Writing Task 1 (Process Diagram)", data: eval1, target: 150 },
+        { num: 2, title: "Writing Task 2 (Discursive Essay)", data: eval2, target: 250 }
+      ].map(item => `
+        <div class="cdi-subpane rounded-xl border p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-400/30 pb-3">
+            <div>
+              <h4 class="font-bold text-base">${item.title}</h4>
+              <p class="text-xs opacity-75">Word Count: ${countWords(state.writingEssays[item.num])} / ${item.target} min</p>
+            </div>
+            <div class="text-right">
+              <span class="text-2xl font-extrabold text-indigo-600">${item.data.band.toFixed(1)}</span>
+              <span class="block text-[10px] uppercase font-bold opacity-70">Est. Band</span>
+            </div>
+          </div>
+
+          <!-- 4 Official Criteria -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+            <div class="cdi-pane p-2 rounded-lg border">
+              <div class="font-bold text-indigo-600 text-sm">${item.data.criteria.ta.toFixed(1)}</div>
+              <div class="opacity-75 text-[11px]">${item.num === 1 ? 'Task Ach.' : 'Task Resp.'}</div>
+            </div>
+            <div class="cdi-pane p-2 rounded-lg border">
+              <div class="font-bold text-indigo-600 text-sm">${item.data.criteria.cc.toFixed(1)}</div>
+              <div class="opacity-75 text-[11px]">Coherence</div>
+            </div>
+            <div class="cdi-pane p-2 rounded-lg border">
+              <div class="font-bold text-indigo-600 text-sm">${item.data.criteria.lr.toFixed(1)}</div>
+              <div class="opacity-75 text-[11px]">Lexical</div>
+            </div>
+            <div class="cdi-pane p-2 rounded-lg border">
+              <div class="font-bold text-indigo-600 text-sm">${item.data.criteria.gra.toFixed(1)}</div>
+              <div class="opacity-75 text-[11px]">Grammar</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div>
+              <p class="font-bold text-emerald-600 mb-1">✓ Strengths:</p>
+              <ul class="list-disc pl-4 space-y-1 opacity-90">
+                ${item.data.strengths.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="pt-1">
+              <p class="font-bold text-amber-600 mb-1">→ Areas to Improve:</p>
+              <ul class="list-disc pl-4 space-y-1 opacity-90">
+                ${item.data.improvements.map(imp => `<li>${imp}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Populate Submitted Essays
+      const w1Count = countWords(state.writingEssays[1]);
+      const w2Count = countWords(state.writingEssays[2]);
+      document.getElementById('submitted-w1-words').textContent = `${w1Count} words`;
+      document.getElementById('submitted-w2-words').textContent = `${w2Count} words`;
+      document.getElementById('submitted-w1-text').textContent = state.writingEssays[1] || "(No Task 1 response submitted)";
+      document.getElementById('submitted-w2-text').textContent = state.writingEssays[2] || "(No Task 2 essay submitted)";
+
+      // Show/Hide module sections based on mode
+      document.getElementById('results-reading-section').classList.toggle('hidden', !state.readingCompleted);
+      document.getElementById('results-writing-section').classList.toggle('hidden', !state.writingCompleted);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSampleAnswers() {
+      const panel = document.getElementById('cambridge-samples-panel');
+      const btn = document.getElementById('btn-toggle-samples');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      btn.textContent = isHidden ? "Hide Cambridge Sample Answers" : "Show Cambridge Sample Answers";
+    }
+  </script>
+</body>
+</html>
